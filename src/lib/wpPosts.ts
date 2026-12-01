@@ -18,6 +18,21 @@ const slugify = (s: string) => stripTags(s).toLowerCase().replace(/[^a-z0-9]+/g,
 // WordPress image URL -> nayi site par local file (scripts/fetch-wp-posts.mjs isi naam se save karta hai)
 export const localImg = (u: string) => '/images/blog/wp/' + u.split('/wp-content/uploads/')[1].replace(/\//g, '-');
 
+// Ye images purani site par choti thin, is liye in ka saaf (HD, 2x) version bana kar rakha hai
+// (.github/workflows/upscale-blog-images.yml). Inhi ka HD version dikhaya jata hai.
+const HD = new Set([
+  '2026-06-SEO-For-Plumbing-1.jpg', '2026-06-HELPFULL-CONTENT-SYSTEM.jpg', '2026-06-category-pages.jpg',
+  '2026-06-AI-Visibility-Audit.jpg', '2026-06-SEO-AUDIT-2026.jpg', '2026-06-Featured-Snippets-vs-AI-Overviews.jpg',
+  '2025-01-core-web-vitals-in-webdesign-and-seo.jpg', '2025-01-seo-friendly-landing-page-design.jpg',
+  '2025-01-schema-markup-boosting-seo.jpg', '2025-01-google-business-profile-SEO-tips-1.jpg',
+  '2025-01-seo-tips-for-small-local-business.jpg', '2025-01-complete-local-seo-guide-for-small-businesses.jpg',
+]);
+export const bestImg = (u: string) => {
+  const p = localImg(u);
+  const name = p.split('/').pop() || '';
+  return HD.has(name) ? p.replace(/\.jpg$/, '-hd.jpg') : p;
+};
+
 const BLOCK = 'h[1-6]|ul|ol|blockquote|pre|table|hr|figure|aside';
 
 function autop(html: string): string {
