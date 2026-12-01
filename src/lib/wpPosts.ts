@@ -2,6 +2,7 @@
 // ko saaf HTML mein badalta hai: Divi shortcodes/wrappers hatata hai, paragraphs banata hai,
 // links aur images ko nayi site ke raaste par le aata hai, aur headings ke liye IDs banata hai.
 import raw from '../data/wp-posts.json';
+import dims from '../data/wp-img-dims.json';
 
 export interface WpPost {
   id: number; slug: string; date: string; modified: string; title: string; excerpt: string; content: string;
@@ -110,3 +111,13 @@ export function cleanContent(html: string): { html: string; toc: { id: string; t
 }
 
 export const wpPosts = (raw as WpPost[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+
+// Image ka asli size (width, height) taa ke page par sahi shape mein dikhe
+export const imgSize = (path: string): [number, number] => ((dims as Record<string, [number, number]>)[path.split('/').pop() || ''] || [1200, 800]);
+
+// Kisi bhi blog post (slug) ki sab se saaf image; purani site par placeholder image ho to null
+export const thumbForSlug = (slug: string): string | null => {
+  const p = wpPosts.find((w) => w.slug === slug);
+  if (!p || !p.featured || p.featured.full.includes('1920x1080')) return null;
+  return bestImg(p.featured.full);
+};
