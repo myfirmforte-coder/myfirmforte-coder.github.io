@@ -1,5 +1,6 @@
 ---
-// FOOTER: brand, services links, company links, contact + bottom bar.
+// FOOTER: contact strip (call / email / WhatsApp), brand + socials, services, company, bottom bar.
+// Links badalne hon to neeche ki lists edit karein. Phone/email/WhatsApp src/data/site.ts se aate hain.
 import { site } from '../data/site';
 const services = [
   ['Website Design', '/services/web-development/'],
@@ -14,6 +15,7 @@ const company = [
   ['Case Studies', '/case-studies/'],
   ['Industries', '/industries/'],
   ['Blog', '/blog/'],
+  ['FAQ', '/faq/'],
   ['Contact', '/contact/'],
 ];
 const socials = [
@@ -23,66 +25,137 @@ const socials = [
   ['linkedin-in', 'LinkedIn', '#'],
   ['youtube', 'Youtube', '#'],
 ];
+const contacts = [
+  { icon: 'fas fa-phone-alt', label: 'Call us', value: site.phone, href: site.phoneLink, ext: false },
+  { icon: 'fas fa-envelope', label: 'Email us', value: site.email, href: 'mailto:' + site.email, ext: false },
+  { icon: 'fab fa-whatsapp', label: 'WhatsApp', value: 'Chat with us now', href: site.whatsapp, ext: true },
+];
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
-  <div class="row grid g-4 ftr-top">
-    <div>
-      <a href="/" class="brand"><img src={site.logo} width="215" height="55" alt="Rank Ready" loading="lazy" /></a>
-      <p class="txt">We build websites and search systems engineered to win Google, local, and AI search — all at once.</p>
-      <ul class="social">
-        {socials.map(([icon, name, href]) => (
-          <li><a href={href} class={'s-' + icon} title={'Follow on ' + name} aria-label={name} target={href === '#' ? undefined : '_blank'} rel="noopener"><i class={'fab fa-' + icon}></i></a></li>
-        ))}
-      </ul>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="row">
+    <!-- contact strip -->
+    <div class="c-strip">
+      {contacts.map((c) => (
+        <a href={c.href} class="c-card" target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
+          <span class="c-ico"><i class={c.icon}></i></span>
+          <span class="c-txt"><span class="c-lbl">{c.label}</span><span class="c-val">{c.value}</span></span>
+          <i class="fas fa-arrow-right c-go"></i>
+        </a>
+      ))}
     </div>
-    <div>
-      <h4 class="head">SERVICES</h4>
-      <p class="links">{services.map(([l, h]) => <><a href={h}>{l}</a><br /></>)}</p>
-    </div>
-    <div>
-      <h4 class="head">COMPANY</h4>
-      <p class="links">{company.map(([l, h]) => <><a href={h}>{l}</a><br /></>)}</p>
-    </div>
-    <div>
-      <h4 class="head">CONTACT</h4>
-      <p class="links contact">
-        <i class="fas fa-phone-alt ci"></i><a href={site.phoneLink}>{site.phone}</a><br />
-        <i class="fas fa-envelope ci"></i><a href={'mailto:' + site.email} class="lc">{site.email}</a><br />
-        <i class="fas fa-globe ci"></i>Working globally · 24/7 Support
-      </p>
-      <a href={site.whatsapp} class="wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us <i class="fas fa-arrow-right"></i></a>
+
+    <!-- main -->
+    <div class="f-main">
+      <div class="f-brand">
+        <a href="/" class="brand"><img src={site.logo} width="215" height="55" alt="Rank Ready" loading="lazy" /></a>
+        <p class="txt">We build websites and search systems engineered to win Google, local, and AI search — all at once.</p>
+        <div class="badges">
+          <span><i class="fas fa-globe-americas"></i>Working globally</span>
+          <span><i class="fas fa-headset"></i>24/7 support</span>
+        </div>
+        <ul class="social">
+          {socials.map(([icon, name, href]) => (
+            <li><a href={href} class={'s-' + icon} title={'Follow on ' + name} aria-label={name} target={href === '#' ? undefined : '_blank'} rel="noopener"><i class={'fab fa-' + icon}></i></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4 class="head">Services</h4>
+        <ul class="links">{services.map(([l, h]) => <li><a href={h}><i class="fas fa-chevron-right"></i>{l}</a></li>)}</ul>
+      </div>
+      <div class="f-col">
+        <h4 class="head">Company</h4>
+        <ul class="links">{company.map(([l, h]) => <li><a href={h}><i class="fas fa-chevron-right"></i>{l}</a></li>)}</ul>
+      </div>
+      <div class="f-col f-cta">
+        <h4 class="head">Free strategy call</h4>
+        <p class="cta-txt">Get a clear plan to rank on Google, Maps and AI search. 30 minutes, no pitch.</p>
+        <a href={site.calendly} target="_blank" rel="noopener" class="rr-btn rr-btn-primary cta-btn">Book a Free Call <i class="fas fa-arrow-right rr-btn-arrow"></i></a>
+        <a href="/#audit" class="cta-link"><i class="fas fa-search"></i>Or get a free SEO + GEO audit</a>
+      </div>
     </div>
   </div>
-  <div class="row ftr-bottom">
-    <p>© {year} Rank Ready. All rights reserved. &nbsp;·&nbsp; <a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/privacy-policy/#terms">Terms</a> &nbsp;·&nbsp; <a href="/sitemap-index.xml">Sitemap</a></p>
+
+  <div class="f-bottom">
+    <div class="row f-bottom-row">
+      <p>© {year} Rank Ready. All rights reserved.</p>
+      <nav class="f-legal" aria-label="Legal">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/privacy-policy/#terms">Terms</a>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
 <style>
-  .ftr { background: var(--navy-deep); padding: 80px 0 40px; font-family: var(--inter); }
-  .ftr-top { margin-bottom: 48px; }
+  .ftr { position: relative; overflow: hidden; background: linear-gradient(180deg, #020617 0%, #041B17 100%); padding: 70px 0 0; font-family: var(--inter); color: #94A3B8; }
+  .glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 300px at 85% 0%, rgba(16,185,129,.14), transparent 70%), radial-gradient(500px 300px at 0% 100%, rgba(5,150,105,.10), transparent 70%); }
+  .ftr .row { position: relative; }
+
+  /* contact strip */
+  .c-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .c-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); transition: transform .3s, border-color .3s, background .3s; }
+  .c-card:hover { transform: translateY(-3px); border-color: rgba(110,231,183,.45); background: rgba(16,185,129,.06); }
+  .c-ico { flex: none; width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 12px 24px -12px rgba(5,150,105,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+  .c-txt { display: flex; flex-direction: column; min-width: 0; }
+  .c-lbl { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6EE7B7; }
+  .c-val { font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-go { margin-left: auto; font-size: 14px; color: #475569; transition: color .3s, transform .3s; }
+  .c-card:hover .c-go { color: #6EE7B7; transform: translateX(3px); }
+
+  /* main */
+  .f-main { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.25fr; gap: 48px; padding: 56px 0 60px; }
   .brand { display: inline-block; margin-bottom: 18px; }
   .brand img { display: block; width: 215px; height: auto; }
-  .txt { font-size: 14px; line-height: 30.6px; color: var(--slate-400); margin-bottom: 20px; }
-  .social { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  .social a { width: 42px; height: 42px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6); transition: transform .3s, box-shadow .3s; }
-  .social a:hover { transform: translateY(-3px); box-shadow: 0 12px 22px -8px rgba(0,0,0,.7); }
+  .txt { font-size: 15px; line-height: 1.75; color: #94A3B8; margin: 0 0 18px; padding: 0; max-width: 330px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .badges span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #CBD5E1; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 6px 12px; }
+  .badges i { color: #6EE7B7; font-size: 12px; }
+  .social { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .social a { width: 40px; height: 40px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6); transition: transform .3s; }
+  .social a:hover { transform: translateY(-3px); }
   .s-facebook-f { background: #1877F2; }
   .s-twitter { background: #1DA1F2; }
   .s-instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
   .s-linkedin-in { background: #0A66C2; }
   .s-youtube { background: #FF0000; }
-  .head { font-size: 14px; font-weight: 700; line-height: 14px; letter-spacing: 1.5px; color: #fff; margin-bottom: 20px; }
-  .links { font-size: 14px; line-height: 30.8px; color: var(--slate-400); }
-  .links a { text-transform: uppercase; transition: color .3s; }
-  .links a:hover { color: var(--green); }
-  .contact { line-height: 26.6px; margin-bottom: 20px; }
-  .ci { color: var(--green); width: 22px; font-size: 13px; }
-  .links a.lc { text-transform: none; }
-  .wa { display: inline-block; background: #25D366; color: #fff; font-size: 13px; font-weight: 600; line-height: 22.1px; padding: 10px 18px; border-radius: 6px; }
-  .ftr-bottom { border-top: .8px solid var(--slate-800); padding: 24px 0 0; text-align: center; font-size: 13px; line-height: 30.6px; color: var(--slate-500); }
-  .ftr-bottom a { text-transform: uppercase; }
-  .ftr-bottom a:hover { color: var(--green); }
-  @media (max-width: 767px) { .ftr { padding: 60px 0 30px; } }
+
+  .head { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .2px; color: #fff; margin: 0 0 22px; padding: 0 0 12px; line-height: 1.3; }
+  .head::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #6EE7B7, #059669); }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .links a { display: inline-flex; align-items: baseline; gap: 10px; font-size: 15px; color: #94A3B8; transition: color .25s, transform .25s; }
+  .links a i { font-size: 9px; color: #059669; transition: color .25s; }
+  .links a:hover { color: #fff; transform: translateX(3px); }
+  .links a:hover i { color: #6EE7B7; }
+
+  .f-cta { background: linear-gradient(135deg, #064E3B 0%, #065F46 45%, #0F172A 100%); border: 1px solid rgba(110,231,183,.18); border-radius: 20px; padding: 26px; align-self: start; }
+  .f-cta .head { margin-bottom: 14px; }
+  .cta-txt { font-size: 14.5px; line-height: 1.65; color: #CBD5E1; margin: 0 0 18px; padding: 0; }
+  .cta-btn { width: 100%; }
+  .cta-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; font-weight: 600; color: #A7F3D0; }
+  .cta-link:hover { color: #fff; }
+
+  .f-bottom { position: relative; border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; }
+  .f-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .f-bottom p { margin: 0; padding: 0; font-size: 14px; color: #64748B; }
+  .f-legal { display: flex; gap: 24px; }
+  .f-legal a { font-size: 14px; color: #94A3B8; }
+  .f-legal a:hover { color: #6EE7B7; }
+
+  @media (max-width: 1100px) {
+    .f-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 980px) {
+    .c-strip { grid-template-columns: 1fr; gap: 12px; padding-bottom: 40px; }
+  }
+  @media (max-width: 767px) {
+    .ftr { padding-top: 50px; }
+    .f-main { grid-template-columns: 1fr 1fr; gap: 34px 20px; padding: 40px 0 44px; }
+    .f-brand, .f-cta { grid-column: 1 / -1; }
+    .f-bottom-row { flex-direction: column; text-align: center; }
+    .f-legal { gap: 18px; }
+  }
 </style>
