@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 import { posts, blogCategories } from '../../data/posts';
 import { wpPosts, bestImg } from '../../lib/wpPosts';
+import BlogThumb from '../../components/BlogThumb.astro';
 
 const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const noImg = ['', '1920x1080-768x432.png'];
@@ -53,7 +54,7 @@ const PAGE = 12; // pehli dafa kitne posts dikhen; baqi "Load more" se
         </div>
       </div>
       <a href={'/' + featured.slug + '/'} class="feat">
-        <div class="f-img"><img src={img(featured)} alt={featured.title} width="768" height="512" /><span class="new"><i class="fas fa-bolt"></i>Latest article</span></div>
+        <div class="f-img"><BlogThumb src={img(featured)} alt={featured.title} eager /><span class="new"><i class="fas fa-bolt"></i>Latest article</span></div>
         <div class="f-body">
           <div class="meta"><span class="chip">{featured.cat}</span><span class="date"><i class="far fa-calendar"></i>{fmt(featured.date)}</span></div>
           <h2>{featured.title}</h2>
@@ -113,7 +114,7 @@ const PAGE = 12; // pehli dafa kitne posts dikhen; baqi "Load more" se
     <div class="row grid-posts" id="posts">
       {posts.map((p, i) => (
         <a href={'/' + p.slug + '/'} class="post" data-cat={p.cat} data-title={(p.title + ' ' + p.excerpt).toLowerCase()} hidden={i >= PAGE}>
-          <div class="p-img"><img src={img(p)} alt={p.title} width="768" height="512" loading="lazy" /></div>
+          <div class="p-img"><BlogThumb src={img(p)} alt={p.title} /></div>
           <div class="p-body">
             <div class="meta"><span class="chip">{p.cat}</span><span class="date"><i class="far fa-calendar"></i>{fmt(p.date)}</span></div>
             <h3>{p.title}</h3>
@@ -259,10 +260,10 @@ const PAGE = 12; // pehli dafa kitne posts dikhen; baqi "Load more" se
   .h-tags button:hover { border-color: #6EE7B7; color: #fff; }
   .feat { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); transition: transform .35s; }
   .feat:hover { transform: translateY(-5px); }
-  .f-img { position: relative; aspect-ratio: 768 / 430; overflow: hidden; }
+  .f-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
   .f-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
   .feat:hover .f-img img { transform: scale(1.04); }
-  .new { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border-radius: 999px; padding: 6px 13px; box-shadow: 0 10px 22px -10px rgba(5,150,105,.8); }
+  .new { position: absolute; z-index: 1; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border-radius: 999px; padding: 6px 13px; box-shadow: 0 10px 22px -10px rgba(5,150,105,.8); }
   .f-body { padding: 26px 28px 28px; }
   .f-body h2 { font-size: 23px; font-weight: 800; line-height: 1.3; letter-spacing: -.5px; color: var(--navy); margin-bottom: 10px; padding: 0; }
   .f-body p { font-size: 15px; line-height: 1.65; color: var(--slate-500); padding: 0; margin: 0 0 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -292,7 +293,7 @@ const PAGE = 12; // pehli dafa kitne posts dikhen; baqi "Load more" se
   .post { display: flex; flex-direction: column; background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
   .post[hidden] { display: none; }
   .post:hover { transform: translateY(-4px); border-color: #A7F3D0; box-shadow: 0 26px 50px -30px rgba(15,23,42,.35); }
-  .p-img { aspect-ratio: 768 / 450; overflow: hidden; background: #0F172A; }
+  .p-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0F172A; }
   .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
   .post:hover .p-img img { transform: scale(1.05); }
   .p-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
