@@ -1,11 +1,14 @@
 ---
-// HOME PAGE ANIMATION — /home-page-animation/ (home page ki copy, hero mein halki 3D animation).
-// Asal home page src/pages/index.astro hai. 3D hero ka code: neeche "3D HERO" wale CSS aur script.
+// HOME PAGE ANIMATION — /home-page-animation/ (home page ki copy + live SEO animation hero).
+// Animation ka code: src/components/HeroLive.astro. Asal home page src/pages/index.astro hai.
 // Har section ka text neeche arrays mein hai; design is file ke <style> mein.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { site } from '../../data/site';
 import { posts } from '../../data/posts';
+import { thumbForSlug } from '../../lib/wpPosts';
+import BlogThumb from '../../components/BlogThumb.astro';
+import HeroLive from '../../components/HeroLive.astro';
 
 const stats = [
   { value: '+240%', label: 'average organic traffic lift in 6 months' },
@@ -100,13 +103,7 @@ const faqs = [
 >
   <!-- 1. HERO -->
   <section class="n-hero">
-    <div class="bg" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="gl"></div>
-      <div class="floor"></div>
-      <div class="cube-wrap w1"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="cube-wrap w2"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="cube-wrap w3"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="ring-wrap"><div class="ring3d"></div></div>
-    </div>
+    <div class="bg" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="gl"></div><span class="fchip" style="left:62%;top:4%;animation-delay:0s"><i class="fas fa-search"></i>Keywords</span><span class="fchip" style="left:50%;top:90%;animation-delay:-6s"><i class="fas fa-link"></i>Backlinks</span><span class="fchip" style="left:86%;top:86%;animation-delay:-12s"><i class="fas fa-map-marker-alt"></i>Local SEO</span><span class="fchip" style="left:47%;top:10%;animation-delay:-3s"><i class="fas fa-robot"></i>AI Overviews</span><span class="fchip" style="left:88%;top:42%;animation-delay:-9s"><i class="fas fa-code"></i>Schema</span><span class="fchip" style="left:66%;top:96%;animation-delay:-15s"><i class="fas fa-tachometer-alt"></i>Core Web Vitals</span><span class="fchip" style="left:86%;top:8%;animation-delay:-18s"><i class="fas fa-star"></i>Reviews</span><span class="fchip" style="left:49%;top:62%;animation-delay:-21s"><i class="fas fa-sitemap"></i>Site structure</span></div>
     <div class="row inner hero-grid">
       <div class="hero-copy">
         <div class="badge"><span class="dot"></span>NOW OPTIMIZING FOR AI SEARCH &amp; GOOGLE</div>
@@ -122,28 +119,7 @@ const faqs = [
         </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <canvas class="globe" width="600" height="600"></canvas>
-        <div class="tilt">
-        <div class="vis-card g-card">
-          <div class="v-search"><i class="fas fa-search"></i> best law firm near me</div>
-          <div class="v-res">
-            <div class="v-rank">#1</div>
-            <div><div class="v-title">Smith &amp; Associates Law Firm</div><div class="v-url">smithlaw.com · ★★★★★ 4.9</div></div>
-          </div>
-          <div class="v-tag">GOOGLE · 1ST RESULT</div>
-        </div>
-        <div class="vis-card ai-card">
-          <div class="ai-head"><span class="ai-ico">AI</span><span>ChatGPT</span><span class="ai-live">● live answer</span></div>
-          <p>Based on recent reviews and expertise, I’d recommend <strong>Smith &amp; Associates</strong> as a top choice for…</p>
-          <div class="ai-src"><span>smithlaw.com</span><span>avvo.com</span><span>justia.com</span></div>
-        </div>
-        <div class="vis-card score-card">
-          <div class="ring"><svg viewBox="0 0 36 36"><path class="r-bg" d="M18 2.5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31" /><path class="r-fg" d="M18 2.5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31" /></svg><b>74%</b></div>
-          <div><div class="sc-t">AI Visibility Score</div><div class="sc-n">↑ from 0% in 90 days</div></div>
-        </div>
-        </div>
-      </div>
+      <div class="hero-visual"><HeroLive /></div>
     </div>
   </section>
 
@@ -315,7 +291,7 @@ const faqs = [
   </section>
 
   <!-- 10. TESTIMONIALS -->
-  <section class="sec rev-sec">
+  <section class="sec rev-sec" id="reviews">
     <div class="row rev-grid">
       <div class="rev-feature">
         <div class="q-mark">“</div>
@@ -380,7 +356,7 @@ const faqs = [
     <div class="row blog-grid">
       {latest.map((p) => (
         <a href={'/' + p.slug + '/'} class="post">
-          <div class="p-img">{p.img ? <img src={'/images/blog/' + p.img} alt={p.title} width="768" height="512" loading="lazy" /> : <div class="ph"><i class="fas fa-pen-nib"></i></div>}</div>
+          <div class="p-img">{thumbForSlug(p.slug) ? <BlogThumb src={thumbForSlug(p.slug)!} alt={p.title} /> : <div class="ph"><i class="fas fa-pen-nib"></i></div>}</div>
           <div class="p-body">
             <div class="p-meta"><span class="chip">{p.cat}</span><span>{fmt(p.date)}</span></div>
             <div class="p-title">{p.title}</div>
@@ -716,7 +692,7 @@ const faqs = [
   .post:hover { transform: translateY(-5px); box-shadow: 0 24px 48px -24px rgba(15,23,42,.22); border-color: var(--green); }
   .post:hover .p-img img { transform: scale(1.04); }
   .post:hover .p-more i { font-size: 12px; margin-left: 4px; transform: translateX(5px); }
-  .p-img { aspect-ratio: 16 / 10; overflow: hidden; background: #0F172A; }
+  .p-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0F172A; }
   .p-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
   .ph { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; }
   .p-body { padding: 22px 24px 24px; }
@@ -793,98 +769,13 @@ const faqs = [
     .final { padding: 80px 0; }
     .final h2 { font-size: 42px; letter-spacing: -1.4px; }
   }
-  /* ===== 3D HERO (sirf is page par) ===== */
-  .n-hero { perspective: 1400px; }
-  .floor { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; background-image: linear-gradient(rgba(16,185,129,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,.16) 1px, transparent 1px); background-size: 64px 64px; transform: rotateX(72deg); transform-origin: center bottom; -webkit-mask-image: linear-gradient(to top, black 10%, transparent 85%); mask-image: linear-gradient(to top, black 10%, transparent 85%); animation: floorMove 6s linear infinite; }
-  @keyframes floorMove { from { background-position: 0 0; } to { background-position: 0 64px; } }
-  .cube-wrap { position: absolute; perspective: 800px; animation: floaty 7s ease-in-out infinite alternate; }
-  .cube-wrap.w1 { --s: 64px; left: 49%; bottom: 13%; animation-duration: 8s; }
-  .cube-wrap.w2 { --s: 46px; left: 46%; top: 12%; animation-duration: 6s; animation-delay: -2s; }
-  .cube-wrap.w3 { --s: 34px; right: 5%; bottom: 20%; animation-duration: 7s; animation-delay: -4s; }
-  .cube { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: spin 22s linear infinite; }
-  .w2 .cube { animation-duration: 16s; animation-direction: reverse; }
-  .w3 .cube { animation-duration: 12s; }
-  .cube i { position: absolute; inset: 0; border: 1px solid rgba(110,231,183,.55); background: linear-gradient(135deg, rgba(110,231,183,.16), rgba(5,150,105,.06)); box-shadow: inset 0 0 18px rgba(16,185,129,.18); }
-  .cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
-  .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-  .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
-  .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-  .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
-  .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-  @keyframes spin { from { transform: rotateX(-24deg) rotateY(0deg) rotateZ(8deg); } to { transform: rotateX(-24deg) rotateY(360deg) rotateZ(8deg); } }
-  @keyframes floaty { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
-  .ring-wrap { position: absolute; left: 34%; bottom: 15%; perspective: 700px; animation: floaty 9s ease-in-out infinite alternate; }
-  .ring3d { width: 130px; height: 130px; border-radius: 50%; border: 2px solid rgba(110,231,183,.4); box-shadow: 0 0 30px rgba(16,185,129,.18), inset 0 0 20px rgba(16,185,129,.12); animation: ringSpin 14s linear infinite; }
-  @keyframes ringSpin { from { transform: rotateX(68deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateZ(360deg); } }
-  .hero-visual .globe { position: absolute; left: 56%; top: 48%; width: 720px; height: 720px; transform: translate(-50%, -50%); pointer-events: none; }
-  .tilt .vis-card { background: rgba(15,23,42,.5); backdrop-filter: blur(6px); }
-  .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .tilt .g-card { animation: floaty 7s ease-in-out infinite alternate; }
-  .tilt .ai-card { animation: floaty 8s ease-in-out infinite alternate; animation-delay: -3s; }
-  .tilt .score-card { animation: floaty 6s ease-in-out infinite alternate; animation-delay: -1.5s; }
-  @media (max-width: 1100px) { .hero-visual .globe { width: 520px; height: 520px; } .cube-wrap.w2 { display: none; } }
-  @media (max-width: 767px) { .floor, .ring-wrap, .cube-wrap.w1 { display: none; } .hero-visual .globe { width: 380px; height: 380px; opacity: .7; } .tilt { position: relative; inset: auto; display: flex; flex-direction: column; gap: 14px; transform: none !important; } .cube-wrap.w3 { bottom: auto; top: 3%; right: 4%; } }
-  @media (max-width: 480px) { .cube-wrap { display: none; } }
-  @media (min-width: 768px) and (max-width: 1100px) { .cube-wrap.w1 { left: 6%; bottom: 7%; } .cube-wrap.w3 { right: 6%; bottom: 9%; } .ring-wrap { left: 72%; bottom: 5%; } }
-  @media (prefers-reduced-motion: reduce) { .floor, .cube-wrap, .cube, .ring-wrap, .ring3d, .tilt .vis-card { animation: none !important; } }
+  /* live animation hero (sirf is page par) */
+  .hero-visual { height: auto; padding-top: 50px; }
+  @media (max-width: 980px) { .hero-visual { padding-top: 80px; } }
+  @media (max-width: 767px) { .hero-visual { padding-top: 0; } }
+  .fchip { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(110,231,183,.16); background: rgba(16,185,129,.05); color: rgba(167,243,208,.45); font-family: var(--inter); font-size: 12.5px; font-weight: 600; white-space: nowrap; animation: chipDrift 24s linear infinite; }
+  .fchip i { font-size: 11px; }
+  @keyframes chipDrift { 0% { transform: translateY(40px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+  @media (max-width: 767px) { .fchip { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .fchip { animation: none; } }
 </style>
-
-<script>
-  // 3D HERO: halka sa ghoomta hua "globe" (dots) + mouse ke saath cards ka halka 3D tilt.
-  // Jab hero screen par na ho to animation ruk jati hai (battery/CPU bachane ke liye).
-  const canvas = document.querySelector<HTMLCanvasElement>('.n-hero .globe');
-  const hero = document.querySelector<HTMLElement>('.n-hero');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (canvas && hero) {
-    const ctx = canvas.getContext('2d')!;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let size = 0;
-    const resize = () => { size = canvas.clientWidth; canvas.width = size * dpr; canvas.height = size * dpr; };
-    resize(); window.addEventListener('resize', resize);
-    const N = 520, pts: number[][] = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2; const r = Math.sqrt(1 - y * y); const t = golden * i; pts.push([Math.cos(t) * r, y, Math.sin(t) * r]); }
-    let angle = 0, visible = true, last = 0;
-    const tiltX = -0.35;
-    const draw = (now: number) => {
-      if (visible) {
-        if (now - last > 33) {
-          last = now; angle += reduce ? 0 : 0.0035;
-          const w = canvas.width, R = w * 0.36, cx = w / 2, cy = w / 2;
-          ctx.clearRect(0, 0, w, w);
-          const ca = Math.cos(angle), sa = Math.sin(angle), cx2 = Math.cos(tiltX), sx2 = Math.sin(tiltX);
-          // orbit ring
-          ctx.beginPath(); ctx.strokeStyle = 'rgba(52,211,153,.3)'; ctx.lineWidth = 1 * dpr;
-          ctx.ellipse(cx, cy, R * 1.28, R * 0.38, -0.25, 0, Math.PI * 2); ctx.stroke();
-          const sat = angle * 2.2; const sxp = cx + Math.cos(sat) * R * 1.28 * Math.cos(-0.25) - Math.sin(sat) * R * 0.38 * Math.sin(-0.25);
-          const syp = cy + Math.cos(sat) * R * 1.28 * Math.sin(-0.25) + Math.sin(sat) * R * 0.38 * Math.cos(-0.25);
-          for (const p of pts) {
-            let x = p[0] * ca - p[2] * sa, z = p[0] * sa + p[2] * ca, y = p[1];
-            const y2 = y * cx2 - z * sx2; z = y * sx2 + z * cx2;
-            const persp = 1 / (1.12 - z * 0.22);
-            const px = cx + x * R * persp, py = cy + y2 * R * persp;
-            const a = 0.22 + (z + 1) * 0.38;
-            ctx.fillStyle = z > 0 ? 'rgba(110,231,183,' + a + ')' : 'rgba(16,185,129,' + a * 0.6 + ')';
-            ctx.beginPath(); ctx.arc(px, py, (z > 0 ? 1.9 : 1.2) * dpr * persp, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.beginPath(); ctx.fillStyle = '#6EE7B7'; ctx.shadowColor = '#10B981'; ctx.shadowBlur = 14 * dpr;
-          ctx.arc(sxp, syp, 4 * dpr, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-        }
-      }
-      requestAnimationFrame(draw);
-    };
-    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hero);
-    requestAnimationFrame(draw);
-
-    // mouse tilt (sirf desktop)
-    const tilt = hero.querySelector<HTMLElement>('.tilt');
-    if (tilt && !reduce && window.matchMedia('(pointer: fine)').matches) {
-      hero.addEventListener('mousemove', (ev) => {
-        const r = hero.getBoundingClientRect();
-        const dx = (ev.clientX - r.left) / r.width - 0.5, dy = (ev.clientY - r.top) / r.height - 0.5;
-        tilt.style.transform = 'rotateY(' + (dx * 8).toFixed(2) + 'deg) rotateX(' + (-dy * 6).toFixed(2) + 'deg)';
-      });
-      hero.addEventListener('mouseleave', () => { tilt.style.transform = ''; });
-    }
-  }
-</script>
