@@ -108,7 +108,7 @@ const extra: Record<string, [string, string]> = {
   .hdr { position: sticky; top: -42px; z-index: 100; font-family: var(--inter); }
 
   /* top bar */
-  .topbar { background: #020617; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .topbar { background: #01040D; border-bottom: 1px solid rgba(255,255,255,.06); }
   .tb-row { width: 90%; max-width: 1400px; margin: 0 auto; height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .tb-reviews { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: #CBD5E1; }
   .tb-reviews b { color: #fff; }
@@ -124,7 +124,8 @@ const extra: Record<string, [string, string]> = {
   .tb-wa:hover { transform: scale(1.08); }
 
   /* nav bar */
-  .navbar { background: rgba(7,13,31,.92); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.07); transition: box-shadow .3s; }
+  .navbar { position: relative; background: #020617; transition: box-shadow .3s; }
+  .navbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, #6EE7B7 30%, #059669 70%, transparent 100%); pointer-events: none; }
   .hdr.scrolled .navbar { box-shadow: 0 14px 34px -18px rgba(0,0,0,.8); }
   .nav-row { width: 90%; max-width: 1400px; margin: 0 auto; height: 84px; display: flex; align-items: center; gap: 24px; transition: height .3s; }
   .hdr.scrolled .nav-row { height: 70px; }
@@ -187,7 +188,7 @@ const extra: Record<string, [string, string]> = {
     .nav-row, .hdr.scrolled .nav-row { height: 70px; }
     .burger { display: flex; }
     .call-ico { display: flex; }
-    .menu { display: none; position: fixed; left: 0; right: 0; top: 112px; bottom: 0; overflow-y: auto; background: #070D1F; padding: 16px 5% 40px; flex-direction: column; justify-content: flex-start; border-top: 1px solid rgba(255,255,255,.07); }
+    .menu { display: none; position: fixed; left: 0; right: 0; top: 112px; bottom: 0; overflow-y: auto; background: #020617; padding: 16px 5% 40px; flex-direction: column; justify-content: flex-start; border-top: 1px solid rgba(255,255,255,.07); }
     .hdr.scrolled .menu { top: 70px; }
     .menu.open { display: flex; }
     .m-list { flex-direction: column; align-items: stretch; gap: 0; }
