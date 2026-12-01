@@ -5,7 +5,7 @@
 ---
 <div class="hl" aria-hidden="true">
   <div class="hl-card hl-serp">
-    <div class="hl-bar"><span></span><span></span><span></span>
+    <div class="hl-bar"><span class="hl-g" aria-label="Google"><i class="fab fa-google"></i></span>
       <div class="hl-search"><i class="fas fa-search"></i><span class="hl-q"></span><i class="hl-caret"></i></div>
     </div>
     <div class="hl-pos">Your position <b class="hl-pos-n">#14</b></div>
@@ -137,7 +137,7 @@
   /* search results */
   .hl-serp { grid-area: serp; padding: 18px 20px 20px; }
   .hl-bar { display: flex; align-items: center; gap: 6px; }
-  .hl-bar > span { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+  .hl-g { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
   .hl-search { flex: 1; display: flex; align-items: center; gap: 10px; margin-left: 10px; height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; color: #0F172A; font-size: 14.5px; font-weight: 600; }
   .hl-search i.fa-search { color: #059669; font-size: 13px; }
   .hl-caret { width: 2px; height: 16px; margin-left: -8px; background: #059669; animation: blink 1s steps(1) infinite; }
@@ -214,7 +214,7 @@
     .hl-map .hl-lbl { margin-bottom: 8px; }
     .hl-maptag { margin-top: 8px; font-size: 13px; }
     .hl-aitxt { min-height: 66px; }
-    .hl-bar > span { display: none; }
+    .hl-g { width: 34px; height: 34px; font-size: 16px; }
     .hl-search { margin-left: 0; font-size: 13.5px; }
     .hl-mapbox { height: 50px; }
     .hl-win span, .hl-win { font-size: 10.5px; padding: 4px 8px; }
