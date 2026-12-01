@@ -1,0 +1,182 @@
+---
+// FAQ PAGE — /faq/
+// Sawal/jawab neeche groups mein hain. Naya sawal add karna ho to us group ki list mein ek line add karein.
+// (Ye jawab site ke doosre pages se liye gaye hain: Home, Services, SEO Audits, AI GEO, GMB.)
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+import { site } from '../../data/site';
+
+const groups = [
+  { id: 'general', icon: 'fas fa-compass', title: 'Getting started', faqs: [
+  { q: 'How long does it take to see SEO results?', a: 'Most clients see measurable ranking movement within 30–60 days and major traffic lifts by month 3–6. SEO is a compounding investment — we build systems, not short-term spikes.' },
+  { q: 'What is GEO and how is it different from SEO?', a: 'SEO gets you ranked in Google’s blue links. GEO (Generative Engine Optimization) gets your brand cited inside the AI answer in ChatGPT, Perplexity, Google AI Overviews, and others. They work together, but GEO is a separate discipline.' },
+  { q: 'Do you work with clients globally?', a: 'Yes. We work with businesses across the US, UK, Canada, Australia, the EU, and the UAE. Everything is remote-first, with flexible meeting times, clear reporting, and scheduled strategy calls — so timezones are never a problem.' },
+  { q: 'What is included in the Rank-Ready website package?', a: 'Strategy, semantic architecture, on-page SEO, schema, Core Web Vitals optimization, local landing pages (if applicable), GMB setup, and a full launch plan. Every package is scoped to your business — no templates.' },
+  { q: 'Do you offer monthly retainers or one-time projects?', a: 'Both. Website builds and audits are one-time engagements. Semantic SEO, GEO, and GMB management are monthly retainers because they need continuous optimization to win.' },
+  { q: 'How do you track AI and GEO visibility?', a: 'We use a combination of proprietary tools, manual query monitoring across ChatGPT, Perplexity, and Gemini, and third-party tracking platforms. You get a monthly report showing exactly where you are cited and where we are pushing next.' },
+  { q: 'What industries do you specialize in?', a: 'Legal, medical and dental, home services, real estate, e-commerce, and SaaS. We take select clients outside these categories if we see strong fit.' },
+  { q: 'Do you offer any guarantees?', a: 'We guarantee the work, the process, and the reporting — but anyone promising guaranteed rankings is lying to you. SEO is influence, not a button. We promise best-in-class execution and full transparency.' },
+] },
+  { id: 'services', icon: 'fas fa-layer-group', title: 'Services, pricing & engagement', faqs: [
+  { q: 'Which service should I start with?', a: 'It depends on where your biggest bottleneck is. If you have a decent site but aren’t ranking, <strong>Semantic SEO or GEO</strong> is usually the right start. If your site itself is the bottleneck (slow, non-semantic, no schema), <strong>Rank-Ready Website Design</strong> has to come first or everything else fights a losing battle. If you’re a local business where the 3-pack drives everything, <strong>GMB Management + Local Landing Pages</strong> is the highest-ROI combo. Not sure? Get a <a href="/services/seo-audits/">free audit</a> and we’ll tell you honestly.' },
+  { q: 'Can I hire Rank Ready for just one service, or do I need to commit to everything?', a: 'Just one is fine. Most clients start with one service, see results, and expand from there. The services are designed to work together but they’re also genuinely valuable standalone. We’ll never upsell you into services you don’t need.' },
+  { q: "What's your typical engagement model — project or retainer?", a: 'Depends on the service. <strong>Website Design</strong> and <strong>Audits</strong> are fixed-scope projects with a one-time fee. <strong>Semantic SEO, GMB Management, Local Pages, and GEO</strong> are monthly retainers because they require ongoing work to compound. Minimum retainer engagement is 3 months (enough time to see real movement), but most clients stay on for 12+ months because the returns keep growing.' },
+  { q: 'How much does each service cost?', a: 'Pricing is based on scope — which depends on your site size, competitive landscape, and business goals. Instead of publishing generic tiers that don’t match your situation, we give every prospect a custom quote after a 30-minute discovery call. That way, you see real numbers for your real business, not made-up package names. <a href="https://calendly.com/rankready/initial-consultation/" target="_blank" rel="noopener">Book a call</a> and you’ll get a quote within 48 hours.' },
+  { q: 'Do you work with international clients?', a: 'Yes — we operate globally. We have clients in the US, UK, EU, Australia, UAE, Canada, and South Asia. We work in English-language markets primarily, but we’ve supported multilingual SEO engagements (hreflang strategy, multi-region optimization, localized content) on several enterprise projects. Our team operates across time zones with 24/7 support coverage.' },
+  { q: 'How long before I see results?', a: 'It varies by service. <strong>GMB Management</strong> typically shows movement in 30-60 days. <strong>Local Landing Pages</strong> start ranking within 60-90 days of indexation. <strong>Semantic SEO</strong> compounds from month 3 with meaningful traffic lift by month 4-6. <strong>GEO</strong> shows first citations in 30-60 days, durable results by month 4. <strong>Website Design</strong> typically sees 4.2× traffic within 90 days of launch. None of this is instant — SEO is a long game. But we show early indicators so you know it’s working long before the big numbers hit.' },
+  { q: "What if we're already working with another SEO agency?", a: 'That’s fine. We’ve taken over from other agencies many times. Our <strong>free audit</strong> is a good neutral starting point — you’ll see what’s working, what isn’t, and what a different approach might unlock. If the audit reveals you’re being well-served, we’ll tell you that too. If it reveals real gaps, you’ll have a clear picture before making any decisions.' },
+  { q: 'Do you sign NDAs?', a: 'Always. We also don’t publish client logos or case studies without explicit written permission. The results you see on our site are from clients who opted in — many more fly completely under the radar. We respect discretion.' },
+] },
+  { id: 'audits', icon: 'fas fa-search', title: 'SEO audits', faqs: [
+      { q: 'Is the first audit really free?', a: 'Yes — <strong>genuinely free, no strings</strong>. We offer a free SEO + GEO audit because it’s the most honest way to start a conversation. You get a real, senior-led audit covering your top priorities. If you want to hire us afterward, great. If you want to take the recommendations and implement them with a different team, also great. We’ve had plenty of audit recipients come back 6-12 months later to hire us — the long game works better than hard selling.' },
+      { q: "What's the difference between the free audit and a paid one?", a: 'The <strong>free audit</strong> is a focused, top-priorities diagnostic — usually 5-8 pages covering the 3-5 biggest issues and a prioritized action plan. It takes us about 4-6 hours of work. The <strong>paid comprehensive audit</strong> is the full 10-layer deep dive documented on this page: technical, content, semantic, backlinks, local, GEO, competitive benchmarking, and a detailed 30/60/90-day roadmap. It’s 15-25 pages and takes a senior strategist 12-20 hours.' },
+      { q: 'How long does a paid audit take?', a: '<strong>5-7 business days</strong> from kickoff call to delivery for most sites. Very large sites (1000+ pages, complex multi-domain setups, enterprise e-commerce) may take 10-14 days. We don’t stretch timelines artificially — every day we delay is a day you can’t act on the recommendations.' },
+      { q: "What's the deliverable format?", a: 'A <strong>structured audit document</strong> (PDF + Notion/Google Doc if preferred) with findings organized by priority, not just by category. Each priority includes: the issue, why it matters, the specific fix, effort estimate, expected impact, and links to related tools or resources. Plus a <strong>recorded walkthrough call</strong> where we present findings and answer questions.' },
+      { q: 'Do I have to hire Rank Ready after the audit?', a: '<strong>Absolutely not.</strong> The audit is a standalone deliverable. You own the recommendations and can implement them with your in-house team, a different agency, or keep them in your back pocket. Roughly 40% of audit clients hire us afterward for implementation, 40% implement with their existing team, and 20% wait and come back later. All three paths are fine with us.' },
+      { q: 'What platforms and site types can you audit?', a: 'We audit sites on <strong>WordPress, Divi, Elementor, Shopify, WooCommerce, Webflow, Wix, Squarespace, Magento, BigCommerce, HubSpot CMS, custom Next.js/Nuxt builds, and everything in between</strong>. The underlying SEO principles apply across platforms — the implementation guidance adapts. We’ve never had a platform we couldn’t audit.' },
+      { q: 'How technical does the audit get?', a: 'As technical as needed, but <strong>always written in plain English</strong>. We cover log file analysis, crawl budget optimization, JavaScript rendering issues, server response analysis, and schema validation when those are relevant. But every finding is explained so a marketing lead (not just a developer) can understand what’s happening and why it matters.' },
+      { q: 'Do you audit for both SEO and GEO?', a: 'Yes — every audit includes both. Given how overlapping modern SEO and GEO are, it makes no sense to audit one without the other. You’ll see your traditional ranking readiness alongside your AI citation readiness, and how the two compound. This is one of the things that makes Rank Ready audits distinctive — most agencies still aren’t auditing for GEO at all.' },
+    ] },
+  { id: 'geo', icon: 'fas fa-robot', title: 'AI & GEO optimization', faqs: [
+      { q: 'What exactly is GEO (Generative Engine Optimization)?', a: '<strong>GEO is the practice of optimizing for visibility and citations in AI-generated answers</strong> — specifically in tools like ChatGPT, Perplexity, Claude, Gemini, and Google AI Overviews. Traditional SEO gets you to the top of Google’s SERPs. GEO gets your brand cited when someone asks an AI tool for recommendations in your category. The two practices overlap significantly, but GEO has distinct strategies for schema, content structure, authority building, and off-site presence.' },
+      { q: 'How do you actually measure AI citations?', a: 'We run <strong>automated weekly tests</strong> across ChatGPT, Perplexity, Claude, Gemini, and Google AI Overviews using a defined set of prompts that match your buyer intent. Each prompt is scored on whether your brand was mentioned, cited with a link, recommended specifically, or omitted. You’ll get a monthly citation report showing your visibility per prompt, per engine, with trend lines over time. It’s the closest thing to Search Console for AI.' },
+      { q: 'What tools do you use for GEO?', a: 'Our stack includes <strong>our own prompt-testing infrastructure</strong> (for citation monitoring), <strong>Otterly.ai</strong> and <strong>Profound</strong> (for AI visibility tracking), <strong>Ahrefs and Semrush</strong> (for backlink and entity data), <strong>Surfer SEO and Clearscope</strong> (for content optimization), <strong>Wikipedia/Wikidata</strong> (for entity signaling), and manual testing workflows that complement the automated tools. Most of this is invisible to clients — you just see the results.' },
+      { q: 'How is GEO different from traditional SEO?', a: 'Significant overlap, real differences. <strong>Traditional SEO</strong> optimizes for ranking positions in a result list. <strong>GEO</strong> optimizes for being cited, paraphrased, or recommended inside an AI-generated answer. GEO places more weight on: entity disambiguation (Knowledge Graph, Wikipedia), structured authority signals, conversational query targeting, off-site presence on LLM-training sources, and specific content formats optimized for extractive summarization. Most businesses need both.' },
+      { q: "Does traditional SEO still matter if I'm doing GEO?", a: 'Absolutely yes. <strong>Traditional SEO is a prerequisite for GEO</strong>, not a replacement. AI engines pull heavily from sources that rank well in Google, have strong backlink profiles, and demonstrate topical authority. A site that’s invisible to Google is usually invisible to ChatGPT too. The right play is to do both — with GEO-specific layers (entity work, AI-optimized content, off-site citations) added on top of a solid SEO foundation.' },
+      { q: 'How long before I see GEO results?', a: 'Early signals (first AI citations) typically appear in <strong>30-60 days</strong>. Meaningful citation frequency across multiple engines usually kicks in at <strong>90-120 days</strong>. Durable citation dominance — where you’re consistently the go-to reference in your category — is typically a <strong>6-12 month</strong> outcome. GEO compounds: each piece of citation-worthy content, each authority signal, each off-site mention builds on the last.' },
+      { q: 'What types of content work best for GEO?', a: '<strong>Citation-worthy content</strong> performs best: original research with unique data, how-to guides with clear step-by-step structure, definitive answers to specific questions, comparison content with structured tables, and expert commentary with real insights. AI engines prefer content that’s easy to extract, attributable to a clear source, and backed by authority signals. Thin, generic, or highly subjective content almost never gets cited.' },
+      { q: 'Can small businesses benefit from GEO, or is it only for enterprise?', a: 'Small businesses benefit enormously — arguably more than enterprises, because <strong>most small businesses aren’t doing GEO at all</strong>. Getting cited by ChatGPT for ‘best [your category] in [your niche]’ queries can drive real inbound demand. It’s also more achievable at small scale because your category is likely less saturated than enterprise verticals. The work is the same methodology, just scoped proportionally.' },
+    ] },
+  { id: 'gmb', icon: 'fas fa-map-marker-alt', title: 'Google Business Profile', faqs: [
+      { q: 'How long does it take to see results from GBP management?', a: 'Most clients see <strong>measurable improvement in 30-60 days</strong> and meaningful 3-pack movement within <strong>60-90 days</strong>. The first wins are usually review volume lift and reply rate — those happen within weeks. Geo-grid ranking improvements come next, then overall call volume and form fill lift. By 90 days, the profile is transformed.' },
+      { q: 'How many reviews should I be getting per month?', a: 'Depends on your industry and competitive landscape. As a general benchmark: <strong>home services</strong> should aim for 8-20 new reviews/month, <strong>medical/dental</strong> for 10-30, <strong>legal</strong> for 3-10, and <strong>restaurants</strong> for 20-50+. Our review acquisition systems typically 3-5× whatever your current rate is within 60 days — without buying reviews or anything sketchy.' },
+      { q: 'What if we have a suspended profile or review problems?', a: 'We handle <strong>profile suspension appeals</strong>, category disputes, and review removal requests (for reviews that violate Google’s policies). Not every negative review can be removed — Google’s bar is high — but fake reviews, competitor attacks, and policy violations can often be handled successfully. We’ve reinstated dozens of suspended profiles in the past two years.' },
+      { q: 'Do you manage multiple locations?', a: 'Yes. We regularly manage <strong>5-100+ GBPs</strong> under a single brand. Multi-location management uses our bulk workflow tools for posts, reviews, and reporting, with per-location strategy layered on top where needed. Scales cleanly from small chains to national brands.' },
+      { q: "What's the difference between your service and hiring an in-house manager?", a: 'An in-house manager costs $50-85K/year fully loaded for one person who has to also learn SEO, local algorithm changes, citation management, review platforms, and dispute workflows. Our service is a fraction of that cost and draws on a team that’s been specializing in local SEO for 8+ years. If you have complex enterprise needs, we <strong>work alongside in-house teams</strong> too.' },
+      { q: "What's your review acquisition approach — is it compliant?", a: '100% compliant with Google’s policies. We use <strong>automated SMS and email requests</strong> sent to real customers after real transactions, linking directly to your Google review URL. No review gating (where you filter out bad reviews before they post — that’s a TOS violation), no incentivized reviews, no fake review generation. Just a systematic way to ask happy customers to share their experience.' },
+      { q: 'Do you post on Google Posts every week?', a: 'Yes — <strong>one post per week minimum</strong>, often two. Posts are written in your brand voice, rotate through offer/update/event/product formats, and include on-brand imagery. Every post is crafted to either drive clicks to your site, encourage a call, or signal freshness to Google’s algorithm.' },
+      { q: 'How is GBP management different from local SEO?', a: 'GBP management focuses specifically on your <strong>Google Business Profile</strong> and its ranking in the local 3-pack. Local SEO is a broader practice that includes your GBP but also covers local landing pages, citations, on-site local signals, and general organic local ranking. The two compound — managing your GBP while running local landing pages yields much better results than either alone. For businesses where both matter, we usually recommend our integrated approach.' },
+    ] },
+];
+const total = groups.reduce((n, g) => n + g.faqs.length, 0);
+---
+<BaseLayout
+  title="FAQ | Rank Ready — SEO, GEO & Website Questions Answered"
+  description="Answers to the questions we get most about SEO, GEO (AI search), Google Business Profile, audits, pricing and how working with Rank Ready works."
+>
+  <!-- 1. HERO -->
+  <section class="f-hero">
+    <div class="row f-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="fas fa-chevron-right"></i><span>FAQ</span></nav>
+      <h1>Questions, <span class="g">answered.</span></h1>
+      <p class="lead">Straight answers to the {total} questions we hear most about SEO, AI search, Google Business Profile and working with Rank Ready.</p>
+      <div class="jump">
+        {groups.map((g) => <a href={'#' + g.id}><i class={g.icon}></i>{g.title}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GROUPS -->
+  <section class="f-body">
+    <div class="row f-grid">
+      <aside class="side">
+        <div class="side-card">
+          <div class="side-lbl">Topics</div>
+          <ul>{groups.map((g) => <li><a href={'#' + g.id}><span class="ico sm"><i class={g.icon}></i></span><span>{g.title}</span><em>{g.faqs.length}</em></a></li>)}</ul>
+        </div>
+        <div class="help">
+          <div class="h-title">Still have a question?</div>
+          <p>Message us and a senior strategist will reply within one business day.</p>
+          <a href="/contact/" class="rr-btn rr-btn-primary h-btn"><span>Contact Us</span><i class="fas fa-arrow-right rr-btn-arrow"></i></a>
+          <a href={site.whatsapp} class="h-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>Chat on WhatsApp</a>
+        </div>
+      </aside>
+      <div class="groups">
+        {groups.map((g, i) => (
+          <div class="group" id={g.id}>
+            <div class="g-head"><span class="ico"><i class={g.icon}></i></span><div><div class="g-num">{String(i + 1).padStart(2, '0')}</div><h2>{g.title}</h2></div></div>
+            <div class="faq-list"><FaqList faqs={g.faqs} openFirst={i === 0} /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FINAL CTA -->
+  <section class="final">
+    <div class="row final-in">
+      <h2>Let’s make you <span class="g">Rank Ready.</span></h2>
+      <p>Book a free 30-minute strategy call. No pressure, no pitch, just clear advice on what is holding your rankings back and how to fix it.</p>
+      <div class="btns">
+        <a href={site.calendly} class="rr-btn rr-btn-primary rr-btn-lg" target="_blank" rel="noopener"><span>Book Your Free Call</span><i class="fas fa-arrow-right rr-btn-arrow"></i></a>
+        <a href="/services/seo-audits/" class="rr-btn rr-btn-ghost rr-btn-lg"><span>Get a Free Audit</span><i class="fas fa-arrow-right rr-btn-arrow"></i></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { font-family: var(--inter); position: relative; }
+  :global(.rr-btn i.rr-btn-arrow) { font-size: 13px; }
+  .g { background: linear-gradient(90deg, #6EE7B7 0%, #059669 100%); -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #34D399; }
+  .ico { flex: none; width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; box-shadow: 0 12px 24px -12px rgba(5,150,105,.6), inset 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+  .ico.sm { width: 36px; height: 36px; border-radius: 10px; font-size: 14px; box-shadow: none; }
+
+  .f-hero { background: linear-gradient(135deg, #0B1224 0%, #020617 100%); padding: 90px 0 100px; overflow: hidden; }
+  .f-head { max-width: 900px; text-align: center; }
+  .crumbs { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 24px; color: #6EE7B7; }
+  .crumbs a { color: var(--slate-400); }
+  .crumbs a:hover { color: #fff; }
+  .crumbs i { font-size: 9px; color: var(--slate-500); }
+  .f-hero h1 { font-size: 60px; font-weight: 800; line-height: 1.06; letter-spacing: -2.2px; color: #fff; margin-bottom: 22px; padding: 0; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--slate-300); max-width: 640px; margin: 0 auto 34px; padding: 0; }
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #CBD5E1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 9px 16px; transition: border-color .25s, color .25s; }
+  .jump a i { color: #6EE7B7; font-size: 12px; }
+  .jump a:hover { border-color: #6EE7B7; color: #fff; }
+
+  .f-body { padding: 90px 0 100px; background: #fff; }
+  .f-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 60px; align-items: start; }
+  .side { position: sticky; top: 110px; display: grid; gap: 20px; }
+  .side-card { border: 1px solid #E2E8F0; border-radius: 20px; padding: 22px; }
+  .side-lbl { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: #059669; margin-bottom: 12px; }
+  .side-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .side-card a { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; font-size: 14.5px; font-weight: 600; color: #334155; transition: background .2s; }
+  .side-card a:hover { background: #F0FDF4; color: #064E3B; }
+  .side-card a span:nth-child(2) { flex: 1; line-height: 1.35; }
+  .side-card em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--slate-400); background: #F1F5F9; border-radius: 999px; padding: 2px 8px; }
+  .help { background: linear-gradient(135deg, #064E3B 0%, #065F46 40%, #0F172A 100%); border-radius: 20px; padding: 26px; color: #fff; }
+  .h-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .help p { font-size: 14.5px; line-height: 1.6; color: #CBD5E1; padding: 0; margin: 0 0 18px; }
+  .h-btn { width: 100%; justify-content: center; }
+  .h-wa { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 600; color: #A7F3D0; }
+  .h-wa i { font-size: 17px; }
+
+  .groups { display: grid; gap: 56px; }
+  .group { scroll-margin-top: 100px; }
+  .g-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .g-num { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; color: #059669; }
+  .g-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.8px; color: var(--navy); margin: 2px 0 0; padding: 0; line-height: 1.2; }
+  .faq-list :global(.row) { width: 100%; max-width: none; padding: 0; }
+
+  .final { background: linear-gradient(135deg, #020617 0%, #0F172A 50%, #064E3B 100%); padding: 110px 0; }
+  .final-in { text-align: center; max-width: 820px; }
+  .final h2 { font-size: 56px; font-weight: 800; line-height: 1.06; letter-spacing: -2px; color: #fff; margin-bottom: 20px; padding: 0; }
+  .final p { font-size: 18px; line-height: 1.7; color: var(--slate-300); max-width: 620px; margin: 0 auto 36px; padding: 0; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 980px) {
+    .f-grid { grid-template-columns: 1fr; gap: 40px; }
+    .side { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    .f-hero { padding: 60px 0 70px; }
+    .f-hero h1 { font-size: 40px; letter-spacing: -1.3px; }
+    .lead { font-size: 16.5px; }
+    .f-body { padding: 60px 0 70px; }
+    .side { grid-template-columns: 1fr; }
+    .g-head h2 { font-size: 24px; }
+    .final { padding: 80px 0; }
+    .final h2 { font-size: 36px; letter-spacing: -1.2px; }
+  }
+</style>
