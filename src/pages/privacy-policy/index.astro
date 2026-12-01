@@ -1,0 +1,142 @@
+---
+// PRIVACY POLICY + TERMS — /privacy-policy/ (footer ke "Privacy Policy" aur "Terms" dono yahan aate hain)
+// Text badalna ho to neeche "sections" aur "terms" lists mein badlein. Date bhi update kar dein.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+const updated = 'December 1, 2026';
+
+const sections = [
+  { id: 'who-we-are', title: 'Who we are', body: '<p>Rank Ready (“we”, “us”, “our”) is an SEO, GEO and website design agency. This policy explains what information we collect when you visit <strong>rank-ready.com</strong> or contact us, how we use it, and the choices you have.</p>' },
+  { id: 'what-we-collect', title: 'Information we collect', body: '<p>We only collect information you choose to give us, plus basic technical data every website receives:</p><ul><li><strong>Contact and enquiry details</strong> you send through our contact form, email, phone or WhatsApp: your name, email address, phone number, website or company name, the service you are interested in, your budget range and your message.</li><li><strong>Booking details</strong> when you schedule a call through Calendly, such as your name, email and the time you choose.</li><li><strong>Audit details</strong> when you request a free SEO + GEO audit, such as your website address and goals.</li><li><strong>Technical data</strong> such as your IP address, browser type and the pages you visit, which our hosting provider records in standard server logs for security and reliability.</li></ul>' },
+  { id: 'how-we-use', title: 'How we use your information', body: '<ul><li>To reply to your enquiry and give you the advice, audit or quote you asked for.</li><li>To schedule and hold calls you book with us.</li><li>To deliver the services you hire us for and to send related updates and invoices.</li><li>To keep the website secure and working properly.</li></ul><p>We do <strong>not</strong> sell, rent or trade your personal information, and we do not use it for unrelated marketing without your permission.</p>' },
+  { id: 'third-parties', title: 'Third-party services we use', body: '<p>Some features of this website rely on trusted third-party services. When you use them, the information you provide is handled by that provider under its own privacy policy:</p><ul><li><strong>Calendly</strong> — for booking strategy calls.</li><li><strong>WhatsApp</strong> — if you choose to message us there.</li><li><strong>Email and form delivery services</strong> — to deliver your contact form message to our inbox.</li><li><strong>Google Fonts</strong> — to display the fonts used on this site.</li><li><strong>Website hosting</strong> — our hosting provider stores the site files and standard server logs.</li></ul>' },
+  { id: 'cookies', title: 'Cookies', body: '<p>This website does not use advertising or tracking cookies, and we do not run analytics that profile you. Third-party services you choose to use (for example Calendly or WhatsApp) may set their own cookies when you visit them.</p>' },
+  { id: 'retention', title: 'How long we keep your data', body: '<p>We keep enquiry and client information only for as long as we need it to respond to you, provide our services, and meet legal, accounting or tax requirements. When it is no longer needed, we delete it securely.</p>' },
+  { id: 'your-rights', title: 'Your rights', body: '<p>Depending on where you live, you may have the right to access the personal information we hold about you, ask us to correct or delete it, object to or restrict how we use it, and receive a copy of it. To make any request, email us at <a href="mailto:' + site.email + '">' + site.email + '</a>. We will reply within 30 days.</p>' },
+  { id: 'security', title: 'Security', body: '<p>We take reasonable technical and organisational steps to protect your information. No website or internet transmission is 100% secure, but we only share data with the services listed above and only as much as they need.</p>' },
+  { id: 'children', title: 'Children', body: '<p>Our services are for businesses. This website is not directed at children, and we do not knowingly collect information from anyone under 16.</p>' },
+  { id: 'changes', title: 'Changes to this policy', body: '<p>We may update this policy from time to time. The latest version will always be on this page, with the date it was last updated at the top.</p>' },
+];
+
+const terms = [
+  '<strong>Information only.</strong> The articles, guides and case studies on this website are for general information. They are not a guarantee of results for your business.',
+  '<strong>No guaranteed rankings.</strong> Search engines and AI platforms control their own results. We commit to our process, our work and transparent reporting, not to specific rankings.',
+  '<strong>Our content.</strong> The text, images and design of this website belong to Rank Ready. You may share links to our pages, but please do not copy our content without permission.',
+  '<strong>Other websites.</strong> We link to other websites for reference. We are not responsible for their content or their privacy practices.',
+  '<strong>Projects.</strong> The exact scope, price and terms of any project or retainer are agreed in writing before work starts.',
+];
+---
+<BaseLayout
+  title="Privacy Policy & Terms | Rank Ready"
+  description="How Rank Ready collects, uses and protects your information, plus the terms for using our website."
+>
+  <!-- 1. HERO -->
+  <section class="l-hero">
+    <div class="row l-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="fas fa-chevron-right"></i><span>Privacy Policy</span></nav>
+      <h1>Privacy Policy <span class="g">&amp; Terms</span></h1>
+      <p class="lead">Plain-English answers about what we collect, why we collect it, and how we keep it safe.</p>
+      <div class="upd"><i class="far fa-calendar"></i>Last updated: {updated}</div>
+    </div>
+  </section>
+
+  <!-- 2. CONTENT -->
+  <section class="l-body">
+    <div class="row l-grid">
+      <aside class="side">
+        <nav class="toc" aria-label="On this page">
+          <div class="side-lbl">On this page</div>
+          <ol>
+            {sections.map((s) => <li><a href={'#' + s.id}>{s.title}</a></li>)}
+            <li><a href="#terms">Terms of use</a></li>
+            <li><a href="#contact">Contact us</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article class="doc">
+        {sections.map((s, i) => (
+          <div class="part" id={s.id}>
+            <h2><span class="n">{String(i + 1).padStart(2, '0')}</span>{s.title}</h2>
+            <div set:html={s.body} />
+          </div>
+        ))}
+        <div class="part" id="terms">
+          <h2><span class="n">{String(sections.length + 1).padStart(2, '0')}</span>Terms of use</h2>
+          <p>By using this website you agree to these simple terms:</p>
+          <ul>{terms.map((t) => <li set:html={t} />)}</ul>
+        </div>
+        <div class="contact-box" id="contact">
+          <span class="ico"><i class="fas fa-envelope-open-text"></i></span>
+          <div>
+            <h2>Questions about this policy?</h2>
+            <p>Contact us any time and we will be happy to help.</p>
+            <div class="c-links">
+              <a href={'mailto:' + site.email}><i class="fas fa-envelope"></i>{site.email}</a>
+              <a href={site.phoneLink}><i class="fas fa-phone-alt"></i>{site.phone}</a>
+              <a href={site.whatsapp} target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { font-family: var(--inter); position: relative; }
+  .g { background: linear-gradient(90deg, #6EE7B7 0%, #059669 100%); -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #34D399; }
+  .ico { flex: none; width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; box-shadow: 0 12px 24px -12px rgba(5,150,105,.6), inset 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+
+  .l-hero { background: linear-gradient(135deg, #0B1224 0%, #020617 100%); padding: 90px 0 90px; }
+  .l-head { max-width: 860px; text-align: center; }
+  .crumbs { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 24px; color: #6EE7B7; }
+  .crumbs a { color: var(--slate-400); }
+  .crumbs a:hover { color: #fff; }
+  .crumbs i { font-size: 9px; color: var(--slate-500); }
+  .l-hero h1 { font-size: 56px; font-weight: 800; line-height: 1.08; letter-spacing: -2px; color: #fff; margin-bottom: 20px; padding: 0; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--slate-300); margin: 0 auto 24px; padding: 0; max-width: 600px; }
+  .upd { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #CBD5E1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 8px 16px; }
+  .upd i { color: #6EE7B7; }
+
+  .l-body { padding: 80px 0 100px; background: #fff; }
+  .l-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; align-items: start; max-width: 1160px; }
+  .side { position: sticky; top: 110px; }
+  .toc { border: 1px solid #E2E8F0; border-radius: 20px; padding: 22px; }
+  .side-lbl { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: #059669; margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a { display: grid; grid-template-columns: 26px 1fr; padding: 7px 8px; border-radius: 10px; font-size: 14px; line-height: 1.45; color: #475569; }
+  .toc a::before { content: counter(t, decimal-leading-zero); font-size: 12px; font-weight: 700; color: #94A3B8; padding-top: 1px; }
+  .toc a:hover { background: #F0FDF4; color: #064E3B; }
+
+  .doc { font-size: 17px; line-height: 1.8; color: #334155; max-width: 780px; }
+  .part { padding-bottom: 38px; margin-bottom: 38px; border-bottom: 1px solid #F1F5F9; scroll-margin-top: 100px; }
+  .doc h2 { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--navy); margin: 0 0 16px; padding: 0; line-height: 1.25; }
+  .n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: #ECFDF5; color: #059669; font-size: 13px; font-weight: 800; letter-spacing: 0; }
+  .doc :global(p) { margin: 0 0 14px; padding: 0; }
+  .doc :global(strong) { color: var(--navy); }
+  .doc :global(a) { color: #059669; font-weight: 600; }
+  .doc :global(ul) { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+  .doc :global(li) { position: relative; padding-left: 28px; }
+  .doc :global(li::before) { content: ""; position: absolute; left: 4px; top: .62em; width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #6EE7B7, #059669); }
+  .contact-box { display: flex; gap: 22px; align-items: flex-start; background: linear-gradient(135deg, #064E3B 0%, #065F46 40%, #0F172A 100%); border-radius: 22px; padding: 32px; color: #fff; scroll-margin-top: 100px; }
+  .contact-box h2 { color: #fff; margin-bottom: 6px; }
+  .contact-box p { color: #CBD5E1; }
+  .c-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
+  .c-links a { display: inline-flex; align-items: center; gap: 8px; color: #A7F3D0 !important; font-weight: 600; font-size: 15px; }
+
+  @media (max-width: 980px) {
+    .l-grid { grid-template-columns: 1fr; gap: 36px; }
+    .side { position: static; }
+  }
+  @media (max-width: 767px) {
+    .l-hero { padding: 60px 0; }
+    .l-hero h1 { font-size: 36px; letter-spacing: -1.2px; }
+    .lead { font-size: 16.5px; }
+    .l-body { padding: 50px 0 70px; }
+    .doc { font-size: 16px; }
+    .doc h2 { font-size: 22px; }
+    .contact-box { flex-direction: column; padding: 26px 22px; }
+  }
+</style>
