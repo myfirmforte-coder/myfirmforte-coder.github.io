@@ -103,7 +103,7 @@ const faqs = [
 >
   <!-- 1. HERO -->
   <section class="n-hero">
-    <div class="bg" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="gl"></div><span class="fchip" style="left:62%;top:4%;animation-delay:0s"><i class="fas fa-search"></i>Keywords</span><span class="fchip" style="left:50%;top:90%;animation-delay:-6s"><i class="fas fa-link"></i>Backlinks</span><span class="fchip" style="left:86%;top:86%;animation-delay:-12s"><i class="fas fa-map-marker-alt"></i>Local SEO</span><span class="fchip" style="left:47%;top:10%;animation-delay:-3s"><i class="fas fa-robot"></i>AI Overviews</span><span class="fchip" style="left:88%;top:42%;animation-delay:-9s"><i class="fas fa-code"></i>Schema</span><span class="fchip" style="left:66%;top:96%;animation-delay:-15s"><i class="fas fa-tachometer-alt"></i>Core Web Vitals</span><span class="fchip" style="left:86%;top:8%;animation-delay:-18s"><i class="fas fa-star"></i>Reviews</span><span class="fchip" style="left:49%;top:62%;animation-delay:-21s"><i class="fas fa-sitemap"></i>Site structure</span></div>
+    <div class="bg" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="gl"></div><span class="fchip" style="left:62%;top:5%;animation-delay:0s"><i class="fas fa-search"></i>Keywords</span><span class="fchip" style="left:44%;top:11%;animation-delay:-5s"><i class="fas fa-robot"></i>AI Overviews</span><span class="fchip" style="left:84%;top:9%;animation-delay:-10s"><i class="fas fa-star"></i>Reviews</span><span class="fchip" style="left:30%;top:6%;animation-delay:-15s"><i class="fas fa-code"></i>Schema</span><span class="fchip" style="left:73%;top:13%;animation-delay:-20s"><i class="fas fa-link"></i>Backlinks</span></div>
     <div class="row inner hero-grid">
       <div class="hero-copy">
         <div class="badge"><span class="dot"></span>NOW OPTIMIZING FOR AI SEARCH &amp; GOOGLE</div>
@@ -770,12 +770,10 @@ const faqs = [
     .final h2 { font-size: 42px; letter-spacing: -1.4px; }
   }
   /* live animation hero (sirf is page par) */
-  .hero-visual { height: auto; padding-top: 50px; }
-  @media (max-width: 980px) { .hero-visual { padding-top: 80px; } }
-  @media (max-width: 767px) { .hero-visual { padding-top: 0; } }
-  .fchip { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(110,231,183,.16); background: rgba(16,185,129,.05); color: rgba(167,243,208,.45); font-family: var(--inter); font-size: 12.5px; font-weight: 600; white-space: nowrap; animation: chipDrift 24s linear infinite; }
+  .hero-visual { height: auto; }
+  .fchip { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(110,231,183,.16); background: rgba(16,185,129,.05); color: rgba(167,243,208,.45); font-family: var(--inter); font-size: 12.5px; font-weight: 600; white-space: nowrap; animation: chipDrift 25s linear infinite; }
   .fchip i { font-size: 11px; }
-  @keyframes chipDrift { 0% { transform: translateY(40px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+  @keyframes chipDrift { 0% { transform: translateY(40px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
   @media (max-width: 767px) { .fchip { display: none; } }
   @media (prefers-reduced-motion: reduce) { .fchip { animation: none; } }
 </style>
