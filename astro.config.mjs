@@ -17,5 +17,7 @@ export default defineConfig({
     '/services/semantic-seo/': '/services/semantic-seo-optimization-services/',
     '/services/gmb-management/': '/services/gmb-management-services/',
     '/home-page-new/': '/',
+    '/about/': '/about-us/',
+    '/industries/ecommerce-saas/': '/industries/ecommerce-website-and-seo/',
   },
 });
