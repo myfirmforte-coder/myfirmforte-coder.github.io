@@ -15,7 +15,6 @@ const company = [
   ['Industries', '/industries/'],
   ['Blog', '/blog/'],
   ['Contact', '/contact/'],
-  ['Careers', '/careers/'],
 ];
 const socials = [
   ['facebook-f', 'Facebook', '#'],
@@ -33,7 +32,7 @@ const year = new Date().getFullYear();
       <p class="txt">We build websites and search systems engineered to win Google, local, and AI search — all at once.</p>
       <ul class="social">
         {socials.map(([icon, name, href]) => (
-          <li><a href={href} class={'s-' + icon} title={'Follow on ' + name} aria-label={name} target="_blank" rel="noopener"><i class={'fab fa-' + icon}></i></a></li>
+          <li><a href={href} class={'s-' + icon} title={'Follow on ' + name} aria-label={name} target={href === '#' ? undefined : '_blank'} rel="noopener"><i class={'fab fa-' + icon}></i></a></li>
         ))}
       </ul>
     </div>
@@ -56,7 +55,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="row ftr-bottom">
-    <p>© {year} Rank Ready. All rights reserved. &nbsp;·&nbsp; <a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/privacy-policy/">Terms</a> &nbsp;·&nbsp; <a href="/sitemap-index.xml">Sitemap</a></p>
+    <p>© {year} Rank Ready. All rights reserved. &nbsp;·&nbsp; <a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/privacy-policy/#terms">Terms</a> &nbsp;·&nbsp; <a href="/sitemap-index.xml">Sitemap</a></p>
   </div>
 </footer>
 
