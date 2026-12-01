@@ -1,0 +1,228 @@
+---
+// HERO LIVE ANIMATION — "live ranking story": search type hoti hai, aapki website #14 se #1 pe aati hai,
+// Google Maps mein pin #1 banta hai, ChatGPT jawab mein aapka naam leta hai, traffic graph upar jata hai.
+// Har kuch seconds baad agli industry (law firm → dentist → plumber). Texts neeche "scenes" mein badlein.
+---
+<div class="hl" aria-hidden="true">
+  <div class="hl-card hl-serp">
+    <div class="hl-bar"><span></span><span></span><span></span>
+      <div class="hl-search"><i class="fas fa-search"></i><span class="hl-q"></span><i class="hl-caret"></i></div>
+    </div>
+    <div class="hl-pos">Your position <b class="hl-pos-n">#14</b></div>
+    <ul class="hl-rows">
+      {[0,1,2,3,4].map((i) => (
+        <li class={'hl-row' + (i === 4 ? ' you' : '')}>
+          <span class="hl-n">{i + 1}</span>
+          <span class="hl-fav"></span>
+          <span class="hl-t"><b></b><small></small></span>
+          {i === 4 && <span class="hl-win"><i class="fas fa-trophy"></i>1st on Google</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="hl-card hl-traffic">
+    <div class="hl-lbl"><i class="fas fa-chart-line"></i>Organic traffic</div>
+    <div class="hl-big"><span class="hl-pct">+0</span>%</div>
+    <svg viewBox="0 0 160 46" preserveAspectRatio="none"><defs><linearGradient id="hlg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".35" /><stop offset="1" stop-color="#10B981" stop-opacity="0" /></linearGradient></defs>
+      <path class="hl-area" d="M0 42 L20 40 L40 38 L60 33 L80 30 L100 22 L120 16 L140 9 L160 3 L160 46 L0 46 Z" />
+      <path class="hl-line" d="M0 42 L20 40 L40 38 L60 33 L80 30 L100 22 L120 16 L140 9 L160 3" />
+    </svg>
+  </div>
+
+  <div class="hl-card hl-map">
+    <div class="hl-lbl"><i class="fas fa-map-marker-alt"></i>Google Maps</div>
+    <div class="hl-mapbox">
+      <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+      <i class="fas fa-map-marker-alt pin p1"></i><i class="fas fa-map-marker-alt pin p2"></i><i class="fas fa-map-marker-alt pin p3"></i>
+      <i class="fas fa-map-marker-alt pin me"></i>
+    </div>
+    <div class="hl-maptag"><span class="hl-maprank">Not in top 3</span></div>
+  </div>
+
+  <div class="hl-card hl-ai">
+    <div class="hl-aihead"><span class="hl-aiico"><i class="fas fa-robot"></i></span><b>ChatGPT</b><span class="hl-live"><i></i>live answer</span></div>
+    <p class="hl-aitxt"></p>
+    <div class="hl-cites"><span class="hl-cite c-you"></span><span class="hl-cite">google.com/maps</span><span class="hl-cite">yelp.com</span></div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.hl');
+  if (root) {
+    const scenes = [
+      { q: 'best law firm near me', you: ['Smith & Associates Law', 'smithlaw.com'], others: [['City Legal Group', 'citylegal.com'], ['Avvo · Top Lawyers', 'avvo.com'], ['Johnson Law Office', 'johnsonlaw.com'], ['Justia Directory', 'justia.com']], ai: ['For an experienced, highly reviewed lawyer nearby, I recommend ', 'Smith & Associates Law', '. Clients praise their fast replies and strong case results.'] },
+      { q: 'dentist open saturday near me', you: ['BrightSmile Dental', 'brightsmile.com'], others: [['Zocdoc · Dentists', 'zocdoc.com'], ['Family Dental Care', 'familydental.com'], ['Healthgrades', 'healthgrades.com'], ['City Dental Clinic', 'citydental.com']], ai: ['A great option is ', 'BrightSmile Dental', '. They are open on Saturdays, take new patients and have a 4.9 star rating.'] },
+      { q: 'emergency plumber 24/7', you: ['RapidFlow Plumbing', 'rapidflow.com'], others: [['Angi · Plumbers', 'angi.com'], ['Pro Pipe Services', 'propipe.com'], ['HomeAdvisor', 'homeadvisor.com'], ['Fix-It Plumbing Co.', 'fixitplumb.com']], ai: ['For a 24/7 emergency, call ', 'RapidFlow Plumbing', '. They promise a 60-minute response and upfront pricing.'] },
+    ];
+    const $ = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const rows = [...root.querySelectorAll<HTMLElement>('.hl-row')];
+    const you = rows[4];
+    const q = $<HTMLElement>('.hl-q'), posN = $<HTMLElement>('.hl-pos-n'), pct = $<HTMLElement>('.hl-pct');
+    const aiTxt = $<HTMLElement>('.hl-aitxt'), citeYou = $<HTMLElement>('.c-you'), mapRank = $<HTMLElement>('.hl-maprank');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const ROW = () => (you.offsetHeight || 52) + 8;
+
+    // order[i] = row element at visible position i
+    let order: HTMLElement[] = [];
+    const place = () => order.forEach((el, i) => {
+      el.style.transform = 'translateY(' + i * ROW() + 'px)';
+      if (el !== you) (el.querySelector('.hl-n') as HTMLElement).textContent = String(i + 1);
+    });
+    window.addEventListener('resize', place);
+
+    const count = async (el: HTMLElement, from: number, to: number, ms: number, pre = '') => {
+      const steps = 24;
+      for (let s = 1; s <= steps; s++) { el.textContent = pre + Math.round(from + (to - from) * (s / steps)); await wait(ms / steps); }
+    };
+
+    const play = async (sc: typeof scenes[number]) => {
+      root.classList.remove('rank1', 'map1', 'ai1', 'cited', 'grow');
+      // fill rows
+      sc.others.forEach((o, i) => { const b = rows[i].querySelector('b')!, s = rows[i].querySelector('small')!; b.textContent = o[0]; s.textContent = o[1]; });
+      you.querySelector('b')!.textContent = sc.you[0]; you.querySelector('small')!.textContent = sc.you[1] + ' · ★★★★★ 4.9';
+      (you.querySelector('.hl-n') as HTMLElement).textContent = '1';
+      order = [rows[0], rows[1], rows[2], rows[3], you]; place();
+      posN.textContent = '#14'; pct.textContent = '+0'; aiTxt.innerHTML = ''; citeYou.textContent = sc.you[1]; mapRank.textContent = 'Not in top 3';
+      root.classList.add('show');
+      // type the search
+      q.textContent = '';
+      for (const ch of sc.q) { q.textContent += ch; await wait(45); }
+      await wait(500);
+      // climb: #14 -> #5, then into view and up to #1
+      await count(posN, 14, 5, 900, '#');
+      for (let p = 3; p >= 0; p--) {
+        order.splice(order.indexOf(you), 1); order.splice(p, 0, you); place();
+        posN.textContent = '#' + (p + 1);
+        await wait(650);
+      }
+      root.classList.add('rank1', 'grow');
+      count(pct, 0, 240, 1600, '+');
+      await wait(700);
+      // maps
+      root.classList.add('map1'); mapRank.textContent = '#1 in Maps';
+      await wait(700);
+      // AI answer
+      root.classList.add('ai1');
+      const [a, name, c] = sc.ai;
+      let html = '';
+      for (const ch of a) { html += ch; aiTxt.innerHTML = html; await wait(18); }
+      html += '<strong>' + name + '</strong>'; aiTxt.innerHTML = html; await wait(250);
+      for (const ch of c) { html += ch; aiTxt.innerHTML = html; await wait(18); }
+      root.classList.add('cited');
+      await wait(3200);
+      root.classList.remove('show');
+      await wait(600);
+    };
+
+    (async () => {
+      let i = 0;
+      if (reduce) { await play(scenes[0]); return; }
+      // sirf tab chalao jab hero screen pe ho (battery/CPU bachane ke liye)
+      let visible = true;
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
+      for (;;) {
+        while (!visible || document.hidden) await wait(500);
+        await play(scenes[i % scenes.length]); i++;
+      }
+    })();
+  }
+</script>
+
+<style>
+  .hl { position: relative; height: 560px; font-family: var(--inter); color: #fff; }
+  .hl-card { position: absolute; background: rgba(15,23,42,.78); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.65); }
+
+  /* search results */
+  .hl-serp { top: 0; left: 0; right: 30px; padding: 16px 18px 18px; }
+  .hl-bar { display: flex; align-items: center; gap: 6px; }
+  .hl-bar > span { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+  .hl-search { flex: 1; display: flex; align-items: center; gap: 10px; margin-left: 10px; height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; color: #0F172A; font-size: 14.5px; font-weight: 600; }
+  .hl-search i.fa-search { color: #059669; font-size: 13px; }
+  .hl-caret { width: 2px; height: 16px; margin-left: -8px; background: #059669; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hl-pos { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 10px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.06); font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #94A3B8; transition: background .4s; }
+  .hl-pos b { font-size: 14px; color: #FCA5A5; letter-spacing: 0; transition: color .4s; }
+  .rank1 .hl-pos { background: rgba(16,185,129,.16); }
+  .rank1 .hl-pos b { color: #6EE7B7; }
+  .hl-rows { position: relative; list-style: none; margin: 0; padding: 0; height: 236px; overflow: hidden; }
+  .hl-row { position: absolute; left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 13px; background: rgba(255,255,255,.035); border: 1px solid transparent; transition: transform .6s cubic-bezier(.2,.8,.2,1), background .4s, border-color .4s, box-shadow .4s; }
+  .hl-n { flex: none; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.07); color: #94A3B8; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .hl-fav { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #334155; }
+  .hl-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .hl-t b { font-size: 14px; color: #CBD5E1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hl-t small { font-size: 12px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hl-row.you { background: rgba(16,185,129,.1); border-color: rgba(110,231,183,.35); z-index: 2; }
+  .hl-row.you .hl-n, .hl-row.you .hl-fav { background: linear-gradient(135deg, #6EE7B7, #059669); color: #fff; }
+  .hl-row.you .hl-t b { color: #fff; font-weight: 700; }
+  .hl-row.you .hl-t small { color: #6EE7B7; }
+  .rank1 .hl-row.you { background: rgba(16,185,129,.18); box-shadow: 0 0 0 1px rgba(110,231,183,.5), 0 14px 34px -14px rgba(16,185,129,.7); }
+  .hl-win { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: linear-gradient(135deg, #6EE7B7, #059669); font-size: 11.5px; font-weight: 800; white-space: nowrap; opacity: 0; transform: scale(.6); transition: opacity .35s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .rank1 .hl-win { opacity: 1; transform: none; }
+
+  /* traffic chip */
+  .hl-traffic { top: -70px; right: -14px; width: 190px; padding: 14px 16px 10px; }
+  .hl-lbl { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #94A3B8; }
+  .hl-lbl i { color: #6EE7B7; }
+  .hl-big { font-size: 26px; font-weight: 800; letter-spacing: -.5px; margin: 2px 0 4px; color: #6EE7B7; }
+  .hl-traffic svg { display: block; width: 100%; height: 42px; }
+  .hl-line { fill: none; stroke: #10B981; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
+  .hl-area { fill: url(#hlg); opacity: 0; transition: opacity .8s .6s; }
+  .grow .hl-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease-out; }
+  .grow .hl-area { opacity: 1; }
+
+  /* map */
+  .hl-map { top: 370px; left: 0; width: 200px; padding: 14px; }
+  .hl-mapbox { position: relative; height: 92px; margin: 10px 0; border-radius: 12px; overflow: hidden; background: #0B1A2A; }
+  .road { position: absolute; background: rgba(148,163,184,.22); }
+  .r1 { left: -10%; right: -10%; top: 38%; height: 6px; transform: rotate(-8deg); }
+  .r2 { top: -10%; bottom: -10%; left: 42%; width: 6px; transform: rotate(12deg); }
+  .r3 { left: -10%; right: -10%; top: 74%; height: 4px; transform: rotate(5deg); }
+  .pin { position: absolute; font-size: 18px; color: #64748B; }
+  .p1 { left: 14%; top: 12%; } .p2 { left: 70%; top: 18%; } .p3 { left: 24%; top: 56%; }
+  .pin.me { left: 56%; top: 44%; font-size: 24px; color: #10B981; opacity: 0; transform: translateY(-30px); filter: drop-shadow(0 4px 8px rgba(16,185,129,.6)); transition: opacity .3s, transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .map1 .pin.me { opacity: 1; transform: none; animation: pinPulse 1.6s ease-in-out .5s infinite; }
+  @keyframes pinPulse { 50% { transform: translateY(-4px); } }
+  .hl-maptag { font-size: 13px; font-weight: 700; color: #94A3B8; }
+  .map1 .hl-maptag { color: #6EE7B7; }
+
+  /* AI answer */
+  .hl-ai { top: 352px; left: 215px; right: 0; padding: 18px 20px; border-color: rgba(16,185,129,.3); opacity: .55; transition: opacity .4s, border-color .4s; }
+  .ai1 .hl-ai { opacity: 1; border-color: rgba(110,231,183,.55); }
+  .hl-aihead { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+  .hl-aiico { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, #6EE7B7, #059669); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .hl-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #6EE7B7; }
+  .hl-live i { width: 7px; height: 7px; border-radius: 50%; background: #10B981; animation: blink 1.2s steps(1) infinite; }
+  .hl-aitxt { min-height: 66px; margin: 10px 0 12px; padding: 0; font-size: 13.5px; line-height: 1.6; color: #E2E8F0; }
+  .hl-aitxt :global(strong) { color: #6EE7B7; }
+  .hl-cites { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hl-cite { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); font-size: 11.5px; color: #94A3B8; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+  .cited .hl-cite { opacity: 1; transform: none; }
+  .cited .hl-cite:nth-child(2) { transition-delay: .12s; } .cited .hl-cite:nth-child(3) { transition-delay: .24s; }
+  .hl-cite.c-you { background: rgba(16,185,129,.2); color: #6EE7B7; font-weight: 700; }
+
+  /* fade between scenes */
+  .hl-serp .hl-rows, .hl-q { transition: opacity .5s; }
+  .hl:not(.show) .hl-rows, .hl:not(.show) .hl-q { opacity: 0; }
+
+  @media (min-width: 768px) { .hl-search { margin-right: 150px; } }
+  @media (max-width: 1100px) {
+    .hl-traffic { right: 0; }
+  }
+  @media (max-width: 767px) {
+    .hl { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hl-card { position: relative; inset: auto; }
+    .hl-serp { grid-column: 1 / -1; padding: 14px; }
+    .hl-traffic { width: auto; top: auto; right: auto; }
+    .hl-map { width: auto; top: auto; }
+    .hl-ai { grid-column: 1 / -1; left: auto; top: auto; }
+    .hl-bar > span { display: none; }
+    .hl-search { margin-left: 0; font-size: 13.5px; }
+    .hl-mapbox { height: 70px; }
+    .hl-win span, .hl-win { font-size: 10.5px; padding: 4px 8px; }
+  }
+  @media (max-width: 400px) {
+    .hl-win { display: none; }
+  }
+</style>
