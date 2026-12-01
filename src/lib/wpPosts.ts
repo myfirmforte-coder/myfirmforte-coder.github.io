@@ -93,6 +93,11 @@ export function cleanContent(html: string): { html: string; toc: { id: string; t
   // links + images
   h = h.replace(/https?:\/\/rank-ready\.com\/wp-content\/uploads\/[^"'\s<>()]+?\.(?:jpe?g|png|webp|gif|svg)/gi, (u) => localImg(u));
   h = h.replace(/href="https?:\/\/(?:www\.)?rank-ready\.com(\/[^"]*)?"/g, (_, p) => 'href="' + (p || '/') + '"');
+  // purane/galat andar ke links theek karo
+  h = h.replace(/href="\/blog\/([a-z0-9-]+)\/"/g, 'href="/$1/"');
+  h = h.replace(/href="(?:www\.)?rank-ready\.com\/?"/g, 'href="/"');
+  h = h.replace(/href="\/industries\/ecommerce-saas\/"/g, 'href="/industries/ecommerce-website-and-seo/"');
+  h = h.replace(/href="https:\/\/www\.hhs\.gov\/hipaa\/index\.html\/"/g, 'href="https://www.hhs.gov/hipaa/index.html"');
   h = h.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"');
   h = h.replace(/<img /g, '<img loading="lazy" ').replace(/loading="lazy" loading="lazy"/g, 'loading="lazy"');
   // headings ke liye IDs (table of contents)
