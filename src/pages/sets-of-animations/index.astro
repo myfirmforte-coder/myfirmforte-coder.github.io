@@ -1,11 +1,12 @@
 ---
-// SETS OF ANIMATIONS — /sets-of-animations/ : 5 professional "art look" animated hero designs (A–E) ek hi page par.
+// SETS OF ANIMATIONS — /sets-of-animations/ : professional "art look" animated hero designs ek hi page par (A–E yahan, F–O src/components/AnimSets2.astro mein).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
+import AnimSets2 from '../../components/AnimSets2.astro';
 const btns = `<a href="${site.calendly}" class="rr-btn rr-btn-primary rr-btn-lg" target="_blank" rel="noopener"><span>Book a Free Strategy Call</span><i class="fas fa-arrow-right rr-btn-arrow"></i></a><a href="/#audit" class="rr-btn rr-btn-ghost rr-btn-lg"><span>Get My Free Audit</span><i class="fas fa-arrow-right rr-btn-arrow"></i></a>`;
 const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>\")";
 ---
-<BaseLayout title="Sets of Animations | Rank Ready" description="Five animated hero designs by Rank Ready.">
+<BaseLayout title="Sets of Animations | Rank Ready" description="Animated hero designs by Rank Ready.">
 <Fragment slot="head"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" /></Fragment>
 
 <!-- A · AURORA EDITORIAL -->
@@ -118,6 +119,8 @@ const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
     </div>
   </div>
 </section>
+
+<AnimSets2 />
 
 </BaseLayout>
 
