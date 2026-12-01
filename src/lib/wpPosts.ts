@@ -96,6 +96,9 @@ export function cleanContent(html: string): { html: string; toc: { id: string; t
   // purane/galat andar ke links theek karo
   h = h.replace(/href="\/blog\/([a-z0-9-]+)\/"/g, 'href="/$1/"');
   h = h.replace(/href="(?:www\.)?rank-ready\.com\/?"/g, 'href="/"');
+  h = h.replace(/href="(\/[^"]*?)\/{2,}/g, 'href="$1/');
+  const moved: Record<string, string> = { '/services/semantic-seo/': '/services/semantic-seo-optimization-services/', '/services/gmb-management/': '/services/gmb-management-services/', '/services/rank-ready-website-design/': '/services/web-development/', '/about/': '/about-us/' };
+  h = h.replace(/href="(\/[^"#]*)"/g, (m, p) => (moved[p] ? 'href="' + moved[p] + '"' : m));
   h = h.replace(/href="\/industries\/ecommerce-saas\/"/g, 'href="/industries/ecommerce-website-and-seo/"');
   h = h.replace(/href="https:\/\/www\.hhs\.gov\/hipaa\/index\.html\/"/g, 'href="https://www.hhs.gov/hipaa/index.html"');
   h = h.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"');
