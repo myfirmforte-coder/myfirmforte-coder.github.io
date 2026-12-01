@@ -14,7 +14,7 @@ export const site = {
     'We build Rank-Ready websites engineered for traditional SEO and generative engines like ChatGPT, Perplexity, and Google AI Overviews.',
   phone: '+44 7830 006343',
   phoneLink: 'tel:+447830006343',
-  whatsapp: 'https://wa.me/+447830006343',
+  whatsapp: 'https://wa.me/447830006343',
   email: 'info@rank-ready.com',
   calendly: 'https://calendly.com/rankready/initial-consultation/',
   // Forms ke liye Web3Forms access key (web3forms.com se free). Khali ho to form email app kholta hai.
