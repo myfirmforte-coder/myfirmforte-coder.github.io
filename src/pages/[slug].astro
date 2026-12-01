@@ -6,7 +6,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 import seoData from '../data/wp-seo.json';
-import { wpPosts, cleanContent, stripTags, decode, bestImg, type WpPost } from '../lib/wpPosts';
+import { wpPosts, cleanContent, stripTags, decode, bestImg, imgSize, type WpPost } from '../lib/wpPosts';
+import BlogThumb from '../components/BlogThumb.astro';
 
 export function getStaticPaths() {
   return wpPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -28,6 +29,7 @@ const fallback: Record<string, string> = {
 };
 const imgOf = (p: WpPost) => (p.featured && !p.featured.full.includes('1920x1080') ? bestImg(p.featured.full) : fallback[p.categories[0]] || '/images/services/seo-2.jpg');
 const hero = imgOf(post);
+const [hw, hh] = imgSize(hero);
 const description = seo?.d && seo.d.length > 60 ? seo.d : stripTags(post.excerpt).replace(/\s*\[&hellip;\]|\s*\[…\]/g, '').slice(0, 158);
 const pageTitle = seo?.t ? (seo.t.includes('Rank Ready') ? seo.t : seo.t + ' | Rank Ready') : title + ' | Rank Ready';
 
@@ -61,7 +63,7 @@ const schema = {
   </section>
 
   <div class="row cover">
-    <img src={hero} alt={post.featured?.alt || title} width="1024" height="683" />
+    <img src={hero} alt={post.featured?.alt || title} width={hw} height={hh} fetchpriority="high" />
   </div>
 
   <!-- 2. ARTICLE + SIDEBAR -->
@@ -109,7 +111,7 @@ const schema = {
     <div class="row rel-grid">
       {related.map((p) => (
         <a href={'/' + p.slug + '/'} class="post">
-          <div class="p-img"><img src={imgOf(p)} alt={decode(p.title)} width="768" height="512" loading="lazy" /></div>
+          <div class="p-img"><BlogThumb src={imgOf(p)} alt={decode(p.title)} /></div>
           <div class="p-b">
             <div class="pm"><span class="chip">{p.categories[0]}</span><span class="date">{fmt(p.date)}</span></div>
             <h3>{decode(p.title)}</h3>
@@ -182,7 +184,7 @@ const schema = {
 
   /* cover */
   .cover { z-index: 2; margin-top: -140px; max-width: 1040px; }
-  .cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(2,6,23,.55); background: #0F172A; }
+  .cover img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(2,6,23,.55); background: #0F172A; }
 
   /* 2. Body */
   .p-body { padding: 70px 0 60px; background: #fff; }
@@ -257,7 +259,7 @@ const schema = {
   .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .post { display: flex; flex-direction: column; background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
   .post:hover { transform: translateY(-4px); border-color: #A7F3D0; box-shadow: 0 26px 50px -30px rgba(15,23,42,.35); }
-  .p-img { aspect-ratio: 768 / 450; overflow: hidden; background: #0F172A; }
+  .p-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0F172A; }
   .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
   .post:hover .p-img img { transform: scale(1.05); }
   .p-b { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
