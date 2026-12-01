@@ -1,0 +1,17 @@
+---
+// Blog card ki image: poori image dikhti hai (kat-ti nahi), aur khali jagah par
+// usi image ka halka blur background aa jata hai. Parent box ko position: relative chahiye.
+interface Props { src: string; alt: string; eager?: boolean }
+const { src, alt, eager = false } = Astro.props;
+---
+<span class="bt">
+  <img class="bt-bg" src={src} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="bt-img" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</span>
+
+<style>
+  .bt { position: absolute; inset: 0; display: block; overflow: hidden; background: #0F172A; }
+  .bt-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); max-width: none; object-fit: cover; filter: blur(22px) saturate(1.15); opacity: .85; }
+  .bt-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
+  :global(a:hover) .bt-img { transform: scale(1.03); }
+</style>
