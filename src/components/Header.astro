@@ -1,22 +1,38 @@
 ---
-// HEADER: top bar (reviews, Faq, Support, phone) + logo, menu, appointment button.
-// Menu ke links src/data/site.ts mein hain.
+// HEADER: top bar (reviews, email, FAQ, support, phone, WhatsApp) + sticky nav (logo, menu, buttons).
+// Menu ke links src/data/site.ts mein hain. Dropdown ke icons/choti lines neeche "extra" mein hain.
 import { site, mainMenu } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+
+const extra: Record<string, [string, string]> = {
+  '/services/web-development/': ['fas fa-laptop-code', 'Fast sites built to rank'],
+  '/services/semantic-seo-optimization-services/': ['fas fa-project-diagram', 'Entity-driven content'],
+  '/services/local-landing-pages/': ['fas fa-map-marked-alt', 'Win every city you serve'],
+  '/services/gmb-management-services/': ['fas fa-map-marker-alt', 'Rank in Google Maps'],
+  '/services/ai-geo-optimization/': ['fas fa-robot', 'Get cited by ChatGPT & AI'],
+  '/services/seo-audits/': ['fas fa-search', 'Find what holds you back'],
+  '/industries/legal/': ['fas fa-balance-scale', 'Law firms & attorneys'],
+  '/industries/medical-dental/': ['fas fa-tooth', 'Clinics & dental groups'],
+  '/industries/home-services/': ['fas fa-tools', 'HVAC, plumbing & more'],
+  '/industries/real-estate/': ['fas fa-home', 'Agents & brokerages'],
+  '/industries/ecommerce-website-and-seo/': ['fas fa-shopping-cart', 'Online stores & SaaS'],
+};
 ---
 <header class="hdr">
   <div class="topbar">
     <div class="tb-row">
-      <div class="tb-left">
-        <span class="stars">{[1,2,3,4,5].map(() => <span class="star"><i class="fas fa-star"></i></span>)}</span>
-        <a href="/#reviews" class="tb-reviews">See our trusted reviews</a>
-      </div>
+      <a href="/#reviews" class="tb-reviews">
+        <span class="stars">{[1,2,3,4,5].map(() => <i class="fas fa-star"></i>)}</span>
+        <span><b>4.9/5</b> from 120+ clients</span>
+      </a>
       <div class="tb-right">
-        <a href="/faq/" class="tb-link tb-sep">Faq</a>
-        <a href="/contact/" class="tb-link">Support</a>
-        <span class="tb-phone">
-          <a href={site.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp-square"></i></a>
-          <a href={site.phoneLink}><strong>{site.phone}</strong></a>
-        </span>
+        <a href={'mailto:' + site.email} class="tb-link tb-mail"><i class="fas fa-envelope"></i>{site.email}</a>
+        <a href="/faq/" class="tb-link tb-hide">FAQ</a>
+        <a href="/contact/" class="tb-link tb-hide">Support</a>
+        <a href={site.phoneLink} class="tb-link tb-phone"><i class="fas fa-phone-alt"></i>{site.phone}</a>
+        <a href={site.whatsapp} class="tb-wa" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
   </div>
@@ -25,90 +41,185 @@ import { site, mainMenu } from '../data/site';
     <div class="nav-row">
       <a href="/" class="logo"><img src={site.logo} width="270" height="69" alt="Rank Ready" /></a>
       <nav class="menu" aria-label="Main">
-        <ul>
+        <ul class="m-list">
           {mainMenu.map((item) => (
-            <li class={item.children ? 'has-sub' : ''}>
-              <a href={item.href}>{item.label}{item.children && <i class="fas fa-angle-down caret"></i>}</a>
+            <li class={(item.children ? 'has-sub ' : '') + (isActive(item.href) ? 'active' : '')}>
+              <div class="m-top">
+                <a href={item.href} class="m-link">{item.label}</a>
+                {item.children && <button class="m-caret" aria-label={'Open ' + item.label + ' menu'} aria-expanded="false"><i class="fas fa-chevron-down"></i></button>}
+              </div>
               {item.children && (
-                <ul class="sub">
-                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-                </ul>
+                <div class="sub">
+                  <ul class="sub-grid">
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href} class={isActive(c.href) ? 'on' : ''}>
+                          <span class="s-ico"><i class={(extra[c.href] || ['fas fa-check'])[0]}></i></span>
+                          <span class="s-txt"><b>{c.label}</b><small>{(extra[c.href] || ['', ''])[1]}</small></span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={item.href} class="sub-all">View all {item.label.toLowerCase()} <i class="fas fa-arrow-right"></i></a>
+                </div>
               )}
             </li>
           ))}
         </ul>
+        <div class="m-extra">
+          <a href={site.phoneLink}><i class="fas fa-phone-alt"></i>{site.phone}</a>
+          <a href={site.whatsapp} target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp us</a>
+        </div>
       </nav>
-      <a href={site.calendly} target="_blank" rel="noopener" class="appt">Make an Appointment</a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      <div class="nav-cta">
+        <a href={site.phoneLink} class="call-ico" aria-label="Call us"><i class="fas fa-phone-alt"></i></a>
+        <a href={site.calendly} target="_blank" rel="noopener" class="appt"><i class="far fa-calendar-check"></i>Book a Free Call</a>
+        <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </div>
 </header>
 
 <script>
-  const b = document.querySelector('.burger');
+  const hdr = document.querySelector('.hdr');
+  const b = document.querySelector('.hdr .burger');
   const m = document.querySelector('.hdr .menu');
   b?.addEventListener('click', () => {
-    const open = m?.classList.toggle('open');
-    b.setAttribute('aria-expanded', String(!!open));
+    const open = !m?.classList.contains('open');
+    m?.classList.toggle('open', open);
+    b.classList.toggle('x', open);
+    b.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
   });
+  document.querySelectorAll('.hdr .m-caret').forEach((c) => {
+    c.addEventListener('click', () => {
+      const li = c.closest('li');
+      const open = !li?.classList.contains('sub-open');
+      li?.classList.toggle('sub-open', open);
+      c.setAttribute('aria-expanded', String(open));
+    });
+  });
+  const onScroll = () => hdr?.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 </script>
 
 <style>
-  .hdr { background: var(--header-bg); }
-  .topbar .tb-row, .nav-row { width: 90%; margin: 0 auto; display: flex; align-items: center; }
-  .tb-row { padding: 10px 0; justify-content: space-between; border-bottom: .8px solid rgba(214,214,214,.25); }
-  .tb-left, .tb-right { display: flex; align-items: center; }
-  .stars { display: flex; gap: 3px; margin-right: 13px; }
-  .star { width: 24px; height: 24px; background: #00B67A; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
-  .tb-reviews { font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; color: #fff; }
-  .tb-link { font-size: 16px; font-weight: 500; color: #fff; line-height: 16px; padding-right: 20px; margin-right: 20px; }
-  .tb-sep { border-right: .8px solid #fff; }
-  .tb-phone { display: flex; align-items: center; gap: 10px; font-size: 18px; color: #fff; }
-  .tb-phone i { color: var(--green); font-size: 28px; }
+  .hdr { position: sticky; top: -42px; z-index: 100; font-family: var(--inter); }
 
-  .navbar { background: var(--header-bg); position: sticky; top: 0; z-index: 100; }
-  .nav-row { padding: 10px 0; min-height: 96px; }
-  .logo img { width: 270px; height: auto; }
-  .menu { margin-left: 30px; flex: 1; }
-  .menu > ul { list-style: none; padding: 0; display: flex; }
-  .menu > ul > li { position: relative; padding: 0 11px; }
-  .menu > ul > li > a { display: flex; align-items: center; gap: 6px; padding: 31px 0; font-size: 15px; font-weight: 600; line-height: 14px; text-transform: uppercase; color: #fff; transition: opacity .3s; }
-  .menu > ul > li > a:hover { opacity: .8; }
-  .caret { font-size: 14px; }
-  .sub { list-style: none; padding: 0; position: absolute; top: 100%; left: 0; width: 240px; background: var(--header-bg); box-shadow: 0 5px 17px rgba(0,0,0,.25); border-top: 3px solid var(--green-btn); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all .25s; z-index: 10; }
-  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
-  .sub li { border-bottom: 1px solid var(--green-btn); }
-  .sub a { display: block; padding: 16px 20px; font-size: 14px; font-weight: 600; line-height: 1.4; color: #fff; transition: background .3s; }
-  .sub a:hover { background: var(--green-btn); }
-  .appt { background: var(--green-btn); color: #fff; border-radius: 8px; padding: 10px 22px; font-size: 14px; font-weight: 600; line-height: 1.5; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; transition: opacity .3s; }
-  .appt:hover { opacity: .9; }
-  .burger { display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; margin-left: auto; }
+  /* top bar */
+  .topbar { background: #020617; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .tb-row { width: 90%; max-width: 1400px; margin: 0 auto; height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .tb-reviews { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: #CBD5E1; }
+  .tb-reviews b { color: #fff; }
+  .tb-reviews:hover { color: #fff; }
+  .stars { display: inline-flex; gap: 2px; }
+  .stars i { width: 17px; height: 17px; border-radius: 4px; background: #00B67A; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; }
+  .tb-right { display: flex; align-items: center; gap: 22px; }
+  .tb-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #CBD5E1; transition: color .25s; }
+  .tb-link i { font-size: 12px; color: #6EE7B7; }
+  .tb-link:hover { color: #fff; }
+  .tb-phone { font-weight: 700; color: #fff; }
+  .tb-wa { width: 28px; height: 28px; border-radius: 50%; background: #25D366; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: transform .25s; }
+  .tb-wa:hover { transform: scale(1.08); }
 
-  @media (min-width: 981px) and (max-width: 1240px) {
-    .logo img { width: 190px; }
-    .menu { margin-left: 18px; }
-    .menu > ul > li { padding: 0 7px; }
-    .menu > ul > li > a { font-size: 13.5px; gap: 4px; }
-    .appt { padding: 9px 14px; font-size: 12.5px; letter-spacing: .5px; }
-    .menu > ul > li > a { white-space: nowrap; }
+  /* nav bar */
+  .navbar { background: rgba(7,13,31,.92); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.07); transition: box-shadow .3s; }
+  .hdr.scrolled .navbar { box-shadow: 0 14px 34px -18px rgba(0,0,0,.8); }
+  .nav-row { width: 90%; max-width: 1400px; margin: 0 auto; height: 84px; display: flex; align-items: center; gap: 24px; transition: height .3s; }
+  .hdr.scrolled .nav-row { height: 70px; }
+  .logo { flex: none; }
+  .logo img { display: block; width: 210px; height: auto; transition: width .3s; }
+  .hdr.scrolled .logo img { width: 185px; }
+
+  .menu { flex: 1; display: flex; justify-content: center; }
+  .m-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+  .m-list > li { position: relative; }
+  .m-top { display: flex; align-items: center; }
+  .m-link { position: relative; display: block; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #E2E8F0; border-radius: 10px; transition: color .25s, background .25s; white-space: nowrap; }
+  .has-sub .m-link { padding-right: 4px; }
+  .m-link::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #6EE7B7, #059669); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .has-sub .m-link::after { right: 4px; }
+  .m-list > li:hover .m-link, .m-list > li.active .m-link { color: #fff; }
+  .m-list > li:hover .m-link::after, .m-list > li.active .m-link::after { transform: scaleX(1); }
+  .m-caret { background: none; border: 0; padding: 10px 10px 10px 4px; color: #94A3B8; font-size: 10px; cursor: pointer; transition: transform .3s, color .25s; }
+  .has-sub:hover .m-caret { color: #6EE7B7; transform: rotate(180deg); }
+
+  .sub { position: absolute; top: calc(100% + 14px); left: 50%; width: 560px; padding: 14px; background: #0B1224; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.75); opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .sub-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .sub-grid a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; transition: background .2s; }
+  .sub-grid a:hover, .sub-grid a.on { background: rgba(16,185,129,.09); }
+  .s-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 10px 20px -12px rgba(5,150,105,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+  .s-txt { display: flex; flex-direction: column; line-height: 1.35; }
+  .s-txt b { font-size: 14px; font-weight: 700; color: #fff; }
+  .s-txt small { font-size: 12.5px; color: #94A3B8; }
+  .sub-all { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 11px; border-radius: 12px; background: rgba(255,255,255,.04); font-size: 13.5px; font-weight: 600; color: #6EE7B7; transition: background .2s; }
+  .sub-all:hover { background: rgba(16,185,129,.12); }
+  .m-extra { display: none; }
+
+  .nav-cta { flex: none; margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .call-ico { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); color: #6EE7B7; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: border-color .25s, background .25s; }
+  .call-ico:hover { border-color: #6EE7B7; background: rgba(16,185,129,.08); }
+  .appt { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #fff; font-size: 14.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 26px -10px rgba(16,185,129,.6); transition: transform .25s, box-shadow .25s; }
+  .appt:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(16,185,129,.7); }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: none; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .burger span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform .3s, opacity .3s; }
+  .burger.x span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.x span:nth-child(2) { opacity: 0; }
+  .burger.x span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 1300px) {
+    .tb-mail { display: none; }
+    .logo img { width: 180px; }
+    .hdr.scrolled .logo img { width: 165px; }
+    .m-link { padding: 10px 9px; font-size: 14px; }
+    .nav-row { gap: 16px; }
+    .call-ico { display: none; }
+    .appt { padding: 11px 16px; font-size: 13.5px; }
   }
-  @media (min-width: 981px) and (max-width: 1080px) {
-    .logo img { width: 160px; }
-    .menu { margin-left: 12px; }
-    .menu > ul > li { padding: 0 5px; }
-    .menu > ul > li > a { font-size: 12.5px; }
-    .appt { padding: 8px 11px; font-size: 11.5px; letter-spacing: .3px; }
+  @media (max-width: 1100px) {
+    .m-link { padding: 10px 7px; font-size: 13.5px; }
+    .appt i { display: none; }
   }
-  @media (max-width: 980px) {
-    .tb-row { flex-direction: column; gap: 14px; }
-    .nav-row { flex-wrap: wrap; min-height: 0; }
-    .logo img { width: 200px; }
-    .burger { display: block; }
-    .menu { display: none; order: 3; flex-basis: 100%; margin: 0; }
-    .menu.open { display: block; }
-    .menu > ul { flex-direction: column; border-top: 3px solid var(--green-btn); }
-    .menu > ul > li > a { padding: 14px 0; }
-    .sub { position: static; opacity: 1; visibility: visible; transform: none; width: 100%; box-shadow: none; border-top: 0; }
-    .appt { order: 4; flex-basis: 100%; text-align: center; margin-top: 20px; padding: 13px 24px; }
+  @media (max-width: 1024px) {
+    .nav-row, .hdr.scrolled .nav-row { height: 70px; }
+    .burger { display: flex; }
+    .call-ico { display: flex; }
+    .menu { display: none; position: fixed; left: 0; right: 0; top: 112px; bottom: 0; overflow-y: auto; background: #070D1F; padding: 16px 5% 40px; flex-direction: column; justify-content: flex-start; border-top: 1px solid rgba(255,255,255,.07); }
+    .hdr.scrolled .menu { top: 70px; }
+    .menu.open { display: flex; }
+    .m-list { flex-direction: column; align-items: stretch; gap: 0; }
+    .m-list > li { border-bottom: 1px solid rgba(255,255,255,.07); }
+    .m-top { justify-content: space-between; }
+    .m-link { padding: 16px 0; font-size: 16.5px; }
+    .m-link::after { display: none; }
+    .m-list > li.active .m-link { color: #6EE7B7; }
+    .m-caret { width: 40px; height: 40px; padding: 0; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 12px; }
+    .has-sub:hover .m-caret { transform: none; color: #94A3B8; }
+    .sub-open .m-caret, .has-sub.sub-open:hover .m-caret { transform: rotate(180deg); color: #6EE7B7; }
+    .sub { position: static; width: auto; transform: none; opacity: 1; visibility: visible; display: none; background: none; border: 0; box-shadow: none; padding: 0 0 14px; }
+    .has-sub:hover .sub, .has-sub:focus-within .sub { transform: none; }
+    .sub-open .sub { display: block; }
+    .sub-grid { grid-template-columns: 1fr; }
+    .sub-all { display: none; }
+    .m-extra { display: grid; gap: 10px; margin-top: 22px; }
+    .m-extra a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); font-weight: 700; color: #fff; }
+    .m-extra a:last-child { background: #25D366; border-color: #25D366; }
+    :global(body.menu-open) { overflow: hidden; }
+    :global(body.menu-open .ra) { display: none; }
+  }
+  @media (max-width: 767px) {
+    .tb-hide { display: none; }
+    .tb-reviews span:last-child { display: none; }
+    .tb-right { gap: 14px; }
+    .logo img, .hdr.scrolled .logo img { width: 150px; }
+    .nav-row { gap: 10px; }
+    .appt { padding: 10px 13px; font-size: 13px; }
+    .call-ico { display: none; }
+  }
+  @media (max-width: 360px) {
+    .appt { display: none; }
   }
 </style>
