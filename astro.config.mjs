@@ -10,7 +10,8 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always', // WordPress jaise URLs: /services/seo-audits/
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  // Test/design pages (home-page-*, sets-of-animations) sitemap mein nahi jaate.
+  integrations: [sitemap({ filter: (page) => !/\/(home-page-[^/]+|sets-of-animations)\/$/.test(page) })],
   // Purane / doosre URLs ko sahi page pe bhejna (SEO ke liye)
   redirects: {
     '/services/rank-ready-website-design/': '/services/web-development/',
