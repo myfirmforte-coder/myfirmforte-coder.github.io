@@ -1,0 +1,42 @@
+# rank-ready.com ke liye LIVE build: har push pe "live" branch pe rank-ready-live.zip (Google index ON, rank-ready.com URLs).
+# cPanel pe yehi files lagti hain. GitHub Pages wali preview (deploy.yml) noindex hi rehti hai.
+name: Build live site (rank-ready.com)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          SITE_URL: https://rank-ready.com
+          NOINDEX: 'false'
+      - run: test -f dist/.htaccess && test -f dist/index.html && test -f dist/404.html
+      - name: Zip
+        run: |
+          mkdir -p out
+          cd dist && zip -qr -9 ../out/rank-ready-live.zip . && cd ..
+          sha256sum out/rank-ready-live.zip | tee out/rank-ready-live.sha256
+          find dist -type f | wc -l > out/file-count.txt
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: live
+          force_orphan: true
