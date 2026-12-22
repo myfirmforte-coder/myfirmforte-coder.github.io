@@ -10,6 +10,9 @@ import { site, NOINDEX } from '../data/site';
 interface Props { title?: string; description?: string; image?: string; }
 const { title = site.title, description = site.description, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// rank-ready.com wali live build NOINDEX=false env ke saath banti hai (Google index kare). GitHub Pages wali copy noindex rehti hai.
+const testPage = /^\/(home-page-[^/]+|sets-of-animations)\//.test(Astro.url.pathname);
+const noindex = testPage || (NOINDEX && process.env.NOINDEX !== 'false');
 ---
 <!doctype html>
 <html lang="en-US">
@@ -22,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/images/cropped-app-icon-32x32.png" sizes="32x32" />
     <link rel="icon" href="/images/cropped-app-icon-192x192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/images/cropped-app-icon-180x180.png" />
-    {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
